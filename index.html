@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1730">
+<title>Half Volley · the Saturday football quiz</title>
+<!--
+  ===================================================================
+  HALF VOLLEY v3: ALL QUIZ CONTENT LIVES IN THE JSON BLOCK BELOW
+  To publish a new week: add a new edition object to "editions" (newest
+  last) and set "current" to its id. Shape of an edition:
+    id          edition number (1, 2, 3 ...)
+    date        ISO date of its Saturday (YYYY-MM-DD)
+    label       optional label shown instead of the date (e.g. "Pilot")
+    theme       the real-world theme of the week (short)
+    why         one line on why this theme this week
+    title       the banner title (usually the 5 round names joined)
+    color       colour key: lime | sky | amber | coral | violet | mint | sand
+    categories  exactly 5 rounds: { name, sub, hook?, eg?, foot?, color, questions[5] }
+      hook      optional one-line "IN THE NEWS" hook for the round
+      question  { q, a, pct, fact? }   q/a may use _underscores_ for italics
+      pct       *** SIMULATED ESTIMATE *** of the % of players who get it right.
+                There is no backend yet: replace with live numbers once
+                answers are collected server-side. The average, table position
+                and "% got this correct" figures are all derived from these.
+  ===================================================================
+-->
+<script id="quiz-data" type="application/json">
+{
+ "current": 4,
+ "releaseHour": 8,
+ "editions": [
+  {
+   "id": 1,
+   "date": "2026-11-28",
+   "label": "Pilot",
+   "theme": "The week in football",
+   "why": "The original Half Volley: matchweek results, Champions League, La Liga, the A-League and a World Cup rewind.",
+   "title": "Premier League weekend, Champions League week, La Liga, A-League & Socceroos, and World Cup 2026 rewind.",
+   "color": "lime",
+   "categories": [
+    {
+     "name": "Premier League weekend",
+     "sub": "Matchweek 11, 21-22 November.",
+     "color": "sky",
+     "questions": [
+      {
+       "q": "Pochettino's first game in charge of Man Utd. What was the final score at Anfield?",
+       "a": "Liverpool 4-0 Man Utd",
+       "pct": 38,
+       "fact": "Leny Yoro was sent off after just 8 minutes. Szoboszlai, Wirtz, Ngumoha and Muñoz scored."
+      },
+      {
+       "q": "Hull scored twice in stoppage time to beat Brighton 2-0. Name the man who scored both.",
+       "a": "Oli McBurnie",
+       "pct": 18,
+       "fact": "McBurnie struck in the 92nd and 95th minutes, just after Brighton's Costinha was sent off in the 89th."
+      },
+      {
+       "q": "Which side won 4-1 at Stamford Bridge? Coventry, Leeds, Ipswich, or Hull?",
+       "a": "Leeds",
+       "pct": 41,
+       "fact": "Okafor scored twice, Calvert-Lewin converted a penalty and Aaronson added a fourth in stoppage time. Emegha got Chelsea's goal."
+      },
+      {
+       "q": "Leaders Arsenal drew 2-2 at Newcastle. Do they have more or fewer than 25 points after 11 games?",
+       "a": "More: 28 points",
+       "pct": 57,
+       "fact": "Arsenal are 6 points clear on 28, with Brighton and Man City both on 22."
+      },
+      {
+       "q": "Erling Haaland leads the Golden Boot race. More or fewer than 10 league goals?",
+       "a": "Fewer: 9 goals",
+       "pct": 44,
+       "fact": "Alexander Isak is second on 7, with Evanilson, Barry and Jackson on 6."
+      }
+     ]
+    },
+    {
+     "name": "Champions League week",
+     "sub": "League phase, matchday 5.",
+     "color": "coral",
+     "questions": [
+      {
+       "q": "Real Madrid trailed at half-time against PSV. What was the final score?",
+       "a": "Real Madrid 5-1 PSV",
+       "pct": 29,
+       "fact": "Valverde, Bellingham, Vinícius and Mbappé (2) scored in the second-half turnaround."
+      },
+      {
+       "q": "Bayern Munich suffered their first defeat of the season. Who beat them 2-1? Galatasaray, Como, Lille, or Bodø/Glimt?",
+       "a": "Lille",
+       "pct": 36,
+       "fact": "Upamecano gave Bayern the lead before Ueda and a Pavlović own goal turned it around."
+      },
+      {
+       "q": "Liverpool won 3-0 at Club Brugge. Who scored twice?",
+       "a": "Alexander Isak",
+       "pct": 40,
+       "fact": "Florian Wirtz got the other, his second goal in four days after scoring against Man Utd."
+      },
+      {
+       "q": "Real Madrid have the league phase's only perfect record. More or fewer than 13 points?",
+       "a": "More: 15 points (5 from 5)",
+       "pct": 63,
+       "fact": "PSG are second on 13, with Como, Barcelona, Liverpool and Betis on 12."
+      },
+      {
+       "q": "Bruno Fernandes scored both Man Utd goals in a 2-2 draw away at which club? Porto, Benfica, Sporting CP, or Braga?",
+       "a": "Sporting CP",
+       "pct": 52,
+       "fact": "Sporting's Suárez scored both of the hosts' goals, so each side had a two-goal hero."
+      }
+     ]
+    },
+    {
+     "name": "La Liga",
+     "sub": "Matchday 13, 20-23 November.",
+     "color": "amber",
+     "questions": [
+      {
+       "q": "Barcelona were 2-0 down inside 7 minutes against Villarreal. Final score?",
+       "a": "Barcelona 3-2 Villarreal",
+       "pct": 34,
+       "fact": "Lamine Yamal hit the post with a first-half penalty. Gerard Martín, Fermín López and a Pau Navarro own goal completed the comeback."
+      },
+      {
+       "q": "Who came off the bench to score Real Madrid's 85th-minute winner against Celta? Kylian Mbappé, Carlos Espí, Vinícius Júnior, or Arda Güler?",
+       "a": "Carlos Espí",
+       "pct": 21,
+       "fact": "Bellingham equalised in the 66th minute. Earlier, Mbappé put a penalty over the bar."
+      },
+      {
+       "q": "The Seville derby. What was the score?",
+       "a": "Sevilla 1-1 Real Betis",
+       "pct": 31,
+       "fact": "Antony put Betis ahead on 50 minutes. Kike Salas equalised in the 91st."
+      },
+      {
+       "q": "Yassir Zabiri scored twice in the first 8 minutes as his side beat Real Sociedad 3-2. Name his club.",
+       "a": "Racing Santander",
+       "pct": 20,
+       "fact": "Zabiri has 11 league goals, third in the Pichichi race behind Raphinha and Mbappé."
+      },
+      {
+       "q": "Who leads La Liga's scoring chart with 15 goals?",
+       "a": "Raphinha (Barcelona)",
+       "pct": 33,
+       "fact": "Mbappé is second on 13. Barcelona top the table on 36 points, 3 clear of Real Madrid."
+      }
+     ]
+    },
+    {
+     "name": "A-League & Socceroos",
+     "sub": "Round 5 and the November window.",
+     "color": "violet",
+     "questions": [
+      {
+       "q": "Western Sydney came from behind twice against Adelaide. Final score?",
+       "a": "Western Sydney 4-2 Adelaide United",
+       "pct": 24,
+       "fact": "Super-sub Liam Gillion scored in the 88th and 93rd minutes after two from Borrello."
+      },
+      {
+       "q": "Wellington Phoenix's unbeaten start ended with a 2-1 home defeat. Who beat them? Brisbane Roar, Macarthur FC, Auckland FC, or Perth Glory?",
+       "a": "Macarthur FC",
+       "pct": 30,
+       "fact": "Despite that, Wellington still top the ladder on 10 points."
+      },
+      {
+       "q": "Melbourne Victory drew 1-1 at Auckland. How many league wins do they have after 5 rounds: more or fewer than 1?",
+       "a": "Fewer: 0 wins (4 draws, 1 loss)",
+       "pct": 55,
+       "fact": "Auckland's late equaliser kept Giovanni Savarese's Victory winless in his first season in charge."
+      },
+      {
+       "q": "The Socceroos thrashed which reigning Asian champions 3-0 in Doha on 13 November? Japan, Qatar, Saudi Arabia, or Jordan?",
+       "a": "Qatar",
+       "pct": 47,
+       "fact": "McGree, Yengi and Irankunda all scored inside 40 minutes."
+      },
+      {
+       "q": "Four days later the Socceroos played Jordan, also in Doha. Final score?",
+       "a": "Jordan 2-0 Australia",
+       "pct": 33,
+       "fact": "Daniel Arzani came off the bench and was sent off in the 80th minute for two yellow cards."
+      }
+     ]
+    },
+    {
+     "name": "World Cup 2026 rewind",
+     "sub": "Five months on from the summer of 48 teams.",
+     "color": "mint",
+     "questions": [
+      {
+       "q": "The final at MetLife Stadium on 19 July. Pick the score.",
+       "a": "Spain 1-0 (a.e.t.) Argentina",
+       "pct": 56,
+       "fact": "Ferran Torres scored in the 106th minute. Argentina didn't manage a shot in normal time."
+      },
+      {
+       "q": "Who won the Golden Boot with 10 goals?",
+       "a": "Kylian Mbappé",
+       "pct": 51,
+       "fact": "He's the first player to win two Golden Boots, and his 22 World Cup goals are an all-time record."
+      },
+      {
+       "q": "Who won the Golden Ball for the tournament's best player? Lionel Messi, Lamine Yamal, Rodri, or Kylian Mbappé?",
+       "a": "Rodri",
+       "pct": 29,
+       "fact": "Rodri won it without a goal or an assist. Messi took the Silver Ball and Mbappé the Bronze."
+      },
+      {
+       "q": "Total goals at the 104-match World Cup: more or fewer than 320?",
+       "a": "Fewer: 308 goals (a record)",
+       "pct": 45,
+       "fact": "Qatar 2022 had 172 goals in 64 games, and 2026 passed that after only 58 matches."
+      },
+      {
+       "q": "Who knocked the Socceroos out on penalties in the round of 32? Paraguay, USA, Egypt, or Morocco?",
+       "a": "Egypt",
+       "pct": 43,
+       "fact": "It finished 1-1 in Dallas before Egypt won the shootout 4-2. Australia finished 22nd of 48."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "date": "2026-11-28",
+   "theme": "Thanksgiving & Black Friday",
+   "why": "US Thanksgiving was Thursday and the Black Friday sales are everywhere, so this week's quiz goes all-American: stars and stripes, turkey, pilgrims, bargains and leftovers.",
+   "title": "Stars & Stripes, Turkey, Pilgrims, Black Friday, and Leftovers.",
+   "color": "amber",
+   "categories": [
+    {
+     "name": "Stars & Stripes",
+     "sub": "Land of the free kick.",
+     "color": "sky",
+     "foot": "As of 27 November 2026.",
+     "questions": [
+      {
+       "q": "The coach who took the USMNT to the 2026 World Cup last 16 has just left to manage which Premier League club: Man Utd, Spurs, or Chelsea?",
+       "a": "Man Utd (Mauricio Pochettino)",
+       "pct": 64,
+       "fact": "His move was announced on 13 November. U.S. Soccer had not named a permanent successor as of 27 November."
+      },
+      {
+       "q": "In the 2026 round of 32, the USA won their first World Cup knockout game since 2002. Who did they beat: Bosnia and Herzegovina, Ghana, or Ecuador?",
+       "a": "Bosnia and Herzegovina",
+       "pct": 38,
+       "fact": "Their previous knockout win was the 2-0 against Mexico in the 2002 round of 16."
+      },
+      {
+       "q": "Which European nation knocked the USA out of the World Cup in the round of 16 in both 2014 and 2026?",
+       "a": "Belgium",
+       "pct": 41,
+       "fact": "In 2014 it was 2-1 after extra time. In 2026 it finished 4-1."
+      },
+      {
+       "q": "In that 2014 game, Tim Howard set a World Cup record for saves in a match. How many: 11, 16, or 21?",
+       "a": "16",
+       "pct": 47,
+       "fact": "He beat the old record of 13, but the USA still lost after extra time in Salvador."
+      },
+      {
+       "q": "Landon Donovan shares the USMNT men's all-time scoring record of 57 goals with which Texan?",
+       "a": "Clint Dempsey",
+       "pct": 35,
+       "fact": "Dempsey also played for Fulham and Spurs in the Premier League."
+      }
+     ]
+    },
+    {
+     "name": "Turkey",
+     "sub": "Gobble gobble goal.",
+     "color": "coral",
+     "questions": [
+      {
+       "q": "Turkey beat the USA 3-2 at the 2026 World Cup but still went out in the group. What was the score when the Socceroos beat them in Vancouver: 1-0, 2-0, or 3-1?",
+       "a": "Australia 2-0 Turkey",
+       "pct": 52,
+       "fact": "It was Turkey's first game of the tournament. They then lost 1-0 to Paraguay, so the win over the USA came too late."
+      },
+      {
+       "q": "Hakan Şükür scored the fastest goal in World Cup history against South Korea in 2002. How many seconds did it take him: 11, 21, or 31?",
+       "a": "11 seconds",
+       "pct": 61,
+       "fact": "It came in the third-place play-off, which Turkey won 3-2 for their best ever World Cup finish."
+      },
+      {
+       "q": "In 2000, Galatasaray became the first Turkish club to win a European trophy, the UEFA Cup. Who did they beat in the final: Arsenal, Leeds, or Parma?",
+       "a": "Arsenal (0-0, 4-1 on penalties)",
+       "pct": 49,
+       "fact": "The final was in Copenhagen. Gheorghe Popescu scored the winning penalty."
+      },
+      {
+       "q": "Merih Demiral scored both goals as Turkey beat which country 2-1 in the round of 16 at Euro 2024?",
+       "a": "Austria",
+       "pct": 27,
+       "fact": "Turkey then went out in the quarter-final, losing 2-1 to the Netherlands."
+      },
+      {
+       "q": "Turkey will co-host Euro 2032 with which country: Italy, Greece, or Germany?",
+       "a": "Italy",
+       "pct": 58,
+       "fact": "UEFA awarded the joint bid in October 2023."
+      }
+     ]
+    },
+    {
+     "name": "Pilgrims",
+     "sub": "Plymouth Rock and a hard place.",
+     "color": "mint",
+     "eg": "The Mayflower pilgrims sailed in 1620 and landed in what is now Massachusetts.",
+     "questions": [
+      {
+       "q": "Which English club, nicknamed \"the Pilgrims\" after the Mayflower voyage, plays in green at Home Park?",
+       "a": "Plymouth Argyle",
+       "pct": 72,
+       "fact": "The Pilgrim Fathers set sail from Plymouth in September 1620."
+      },
+      {
+       "q": "Which division are the Home Park Pilgrims playing in this 2026-27 season: the Championship, League One, or League Two?",
+       "a": "League One",
+       "pct": 44,
+       "fact": "They lost their opening game 3-1 at home to Stockport County in August."
+      },
+      {
+       "q": "Boston in Lincolnshire, the town the Massachusetts city is named after, has its own Pilgrims: Boston United, in amber and black. Which division are they in for 2026-27?",
+       "a": "The National League (fifth tier)",
+       "pct": 23,
+       "fact": "They won promotion through the National League North play-offs in 2024, beating Brackley 2-1 away in the final."
+      },
+      {
+       "q": "Massachusetts' MLS club, the New England Revolution, play at which stadium in Foxborough?",
+       "a": "Gillette Stadium",
+       "pct": 46,
+       "fact": "It was called Boston Stadium for the 2026 World Cup, where it hosted seven matches."
+      },
+      {
+       "q": "The Revolution have reached the MLS Cup final several times without ever winning it. How many finals have they lost: three, five, or seven?",
+       "a": "Five",
+       "pct": 26,
+       "fact": "In 2021 they set an MLS record of 73 points in a season and won their first Supporters' Shield."
+      }
+     ]
+    },
+    {
+     "name": "Black Friday",
+     "sub": "Everything must go: record fees and bargain buys.",
+     "color": "violet",
+     "foot": "Fees are as widely reported. Clubs rarely publish them.",
+     "questions": [
+      {
+       "q": "Who moved from Barcelona to PSG in 2017 for a world-record fee of €222 million?",
+       "a": "Neymar",
+       "pct": 84,
+       "fact": "PSG paid his release clause. It was more than double the previous record, Pogba's move to Man Utd."
+      },
+      {
+       "q": "Liverpool signed Alexander Isak from Newcastle on deadline day in 2025 for a then British-record fee. About how much: £85m, £125m, or £155m?",
+       "a": "About £125m",
+       "pct": 53,
+       "fact": "Newcastle had paid Real Sociedad a club-record fee of about £63m for him in 2022."
+      },
+      {
+       "q": "In 1979, who became Britain's first £1 million footballer when he moved from Birmingham City to Nottingham Forest?",
+       "a": "Trevor Francis",
+       "pct": 31,
+       "fact": "Brian Clough reportedly insisted the fee was £999,999. Extra charges took the total past £1 million."
+      },
+      {
+       "q": "Leicester's title-winning bargain: Riyad Mahrez joined from Le Havre in 2014 for about how much: £400,000, £4m, or £14m?",
+       "a": "About £400,000",
+       "pct": 55,
+       "fact": "Man City paid £60m for him in 2018."
+      },
+      {
+       "q": "In 2003, Sir Alex Ferguson paid Sporting Lisbon about £12m for a teenager. Was it Cristiano Ronaldo, Nani, or Luís Figo?",
+       "a": "Cristiano Ronaldo",
+       "pct": 80,
+       "fact": "Real Madrid paid a world-record £80m for him six years later."
+      }
+     ]
+    },
+    {
+     "name": "Leftovers",
+     "sub": "Free to a good home.",
+     "color": "lime",
+     "eg": "Out-of-contract stars who walked out the door for nothing.",
+     "questions": [
+      {
+       "q": "The 1995 ruling that let out-of-contract players move for free is named after which Belgian midfielder?",
+       "a": "Jean-Marc Bosman",
+       "pct": 62,
+       "fact": "His club RFC Liège blocked his move to French club Dunkerque, and he took his case to the European Court of Justice."
+      },
+      {
+       "q": "In 2011, AC Milan let Andrea Pirlo go and he signed on a free for which rivals: Inter, Juventus, or Roma?",
+       "a": "Juventus",
+       "pct": 45,
+       "fact": "He signed a three-year deal at 32 and won the league in his first season in Turin."
+      },
+      {
+       "q": "Which superstar left PSG on a free in 2024 and signed a five-year deal at Real Madrid?",
+       "a": "Kylian Mbappé",
+       "pct": 86,
+       "fact": "PSG had paid Monaco about €180m for him and got nothing back when he left."
+      },
+      {
+       "q": "Which Swedish striker joined José Mourinho's side in England on a free in 2016, after four seasons in Paris?",
+       "a": "Zlatan Ibrahimović",
+       "pct": 72,
+       "fact": "He had played under Mourinho at Inter."
+      },
+      {
+       "q": "Kevin De Bruyne left Man City on a free in 2025 after ten years. Which Italian club did he join: Napoli, Roma, or Milan?",
+       "a": "Napoli",
+       "pct": 57,
+       "fact": "Napoli, then the Serie A champions, announced the deal in June 2025."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "date": "2026-11-30",
+   "label": "Special",
+   "theme": "Famous Number 10s",
+   "why": "A midweek special, playable right now: the playmakers, magicians and cult heroes who made the number 10 shirt famous.",
+   "title": "Samba Tens, Albiceleste, Premier Tens, Fantasistas, and Cult Tens.",
+   "color": "violet",
+   "categories": [
+    {
+     "name": "Samba Tens",
+     "sub": "Jogo bonito, by the numbers.",
+     "color": "sky",
+     "questions": [
+      {
+       "q": "Pelé won his first World Cup as a 17-year-old. In which year: 1958, 1962, or 1970?",
+       "a": "1958",
+       "pct": 72,
+       "fact": "He scored twice in the final as Brazil beat hosts Sweden 5-2."
+      },
+      {
+       "q": "How many World Cups did Pelé win as a player: 2, 3, or 4?",
+       "a": "3",
+       "pct": 80,
+       "fact": "1958, 1962 and 1970. He is the only man to win three."
+      },
+      {
+       "q": "Ronaldinho won the Ballon d'Or while at Barcelona. In which year: 2004, 2005, or 2006?",
+       "a": "2005",
+       "pct": 38,
+       "fact": "Earlier that year he was applauded off by Real Madrid fans after a Bernabéu masterclass."
+      },
+      {
+       "q": "In 2023 Neymar passed Pelé as Brazil's record men's goalscorer (by the CBF's count). Against which nation: Bolivia, Peru, or Chile?",
+       "a": "Bolivia",
+       "pct": 33,
+       "fact": "He scored twice in a 5-1 World Cup qualifier win in Belém."
+      },
+      {
+       "q": "Zico, Brazil's 10 at the 1982 World Cup, later became a club legend in which country after joining Sumitomo, now Kashima Antlers: Japan, USA, or Qatar?",
+       "a": "Japan",
+       "pct": 55,
+       "fact": "He also went on to coach Japan's national team."
+      }
+     ]
+    },
+    {
+     "name": "Albiceleste",
+     "sub": "Sky blue, white and a bit of divine intervention.",
+     "color": "coral",
+     "questions": [
+      {
+       "q": "Maradona's \"Hand of God\" goal against England in 1986 came at which stadium: the Azteca, the Maracanã, or Wembley?",
+       "a": "Estadio Azteca, Mexico City",
+       "pct": 68,
+       "fact": "Four minutes later he scored the \"Goal of the Century\" in the same game."
+      },
+      {
+       "q": "Who did Argentina beat in the 1986 World Cup final?",
+       "a": "West Germany",
+       "pct": 55,
+       "fact": "Argentina won 3-2, with Maradona setting up Jorge Burruchaga's winner."
+      },
+      {
+       "q": "Maradona joined which Italian club in 1984 and led them to their first Serie A title?",
+       "a": "Napoli",
+       "pct": 82,
+       "fact": "Napoli won the Scudetto in 1987 and again in 1990."
+      },
+      {
+       "q": "How many goals did Lionel Messi score in the 2022 World Cup final against France: 1, 2, or 3?",
+       "a": "2",
+       "pct": 58,
+       "fact": "It finished 3-3 and Argentina won 4-2 on penalties. Mbappé scored a hat-trick."
+      },
+      {
+       "q": "Juan Román Riquelme, the classic Argentine enganche, left Boca Juniors for which European club in 2002: Barcelona, Villarreal, or Valencia?",
+       "a": "Barcelona",
+       "pct": 37,
+       "fact": "It did not work out under Louis van Gaal, and he shone at Villarreal instead."
+      }
+     ]
+    },
+    {
+     "name": "Premier Tens",
+     "sub": "The number on the back of every Sunday league shirt.",
+     "color": "amber",
+     "questions": [
+      {
+       "q": "Arsenal signed Dennis Bergkamp in 1995 from which Italian club: Inter, Juventus, or AC Milan?",
+       "a": "Inter",
+       "pct": 50,
+       "fact": "He became the cornerstone of Arsène Wenger's double-winning sides."
+      },
+      {
+       "q": "Why was Bergkamp nicknamed \"the Non-Flying Dutchman\"?",
+       "a": "His fear of flying",
+       "pct": 66,
+       "fact": "He often travelled to away games in Europe by car or train."
+      },
+      {
+       "q": "Wayne Rooney is Manchester United's all-time top scorer. How many goals: 223, 253, or 283?",
+       "a": "253",
+       "pct": 40,
+       "fact": "He passed Sir Bobby Charlton's 249 in January 2017."
+      },
+      {
+       "q": "Michael Owen won the 2001 Ballon d'Or while playing for which club?",
+       "a": "Liverpool",
+       "pct": 70,
+       "fact": "That year Liverpool won the FA Cup, League Cup and UEFA Cup."
+      },
+      {
+       "q": "Harry Kane left Spurs as their all-time top scorer. Whose club record did he break?",
+       "a": "Jimmy Greaves",
+       "pct": 52,
+       "fact": "Kane overtook Greaves's 266 goals with the winner against Manchester City in February 2023."
+      }
+     ]
+    },
+    {
+     "name": "Fantasistas",
+     "sub": "Ponytails, penalties and pure class.",
+     "color": "violet",
+     "questions": [
+      {
+       "q": "Roberto Baggio blazed the final penalty over the bar in the 1994 World Cup final shootout. Who won it?",
+       "a": "Brazil",
+       "pct": 72,
+       "fact": "The final in Pasadena finished 0-0 after extra time."
+      },
+      {
+       "q": "Francesco Totti played his entire senior club career for which side?",
+       "a": "Roma",
+       "pct": 86,
+       "fact": "He made his debut in 1993 and retired in 2017."
+      },
+      {
+       "q": "How many goals did Zinedine Zidane score in the 1998 World Cup final against Brazil: 1, 2, or 3?",
+       "a": "2",
+       "pct": 55,
+       "fact": "Two headers from corners, in a 3-0 win at the Stade de France."
+      },
+      {
+       "q": "Zidane was sent off in the 2006 World Cup final for headbutting which Italy defender?",
+       "a": "Marco Materazzi",
+       "pct": 64,
+       "fact": "It was the last match of his career. Italy won on penalties."
+      },
+      {
+       "q": "Michel Platini won the Ballon d'Or how many years in a row in the 1980s: 2, 3, or 4?",
+       "a": "3",
+       "pct": 45,
+       "fact": "1983, 1984 and 1985, all while at Juventus."
+      }
+     ]
+    },
+    {
+     "name": "Cult Tens",
+     "sub": "So good we named the round twice.",
+     "color": "mint",
+     "questions": [
+      {
+       "q": "Harry Kewell's late equaliser against which nation sent the Socceroos into the 2006 World Cup last 16: Croatia, Japan, or Brazil?",
+       "a": "Croatia",
+       "pct": 57,
+       "fact": "The 2-2 draw in Stuttgart is remembered for referee Graham Poll showing one Croatian three yellow cards."
+      },
+      {
+       "q": "Romania's Gheorghe Hagi was nicknamed \"the Maradona of the...\" what?",
+       "a": "Carpathians",
+       "pct": 36,
+       "fact": "Hagi played for both Real Madrid and Barcelona."
+      },
+      {
+       "q": "Jay-Jay Okocha was \"so good they named him twice\" for the fans of which English club: Bolton, Fulham, or Wigan?",
+       "a": "Bolton Wanderers",
+       "pct": 56,
+       "fact": "He captained Bolton to the 2004 League Cup final."
+      },
+      {
+       "q": "Arsenal broke their transfer record to sign Mesut Özil in 2013 from which club?",
+       "a": "Real Madrid",
+       "pct": 66,
+       "fact": "The fee was reported at around £42.5 million."
+      },
+      {
+       "q": "Luka Modrić won the Golden Ball at the 2018 World Cup. Who beat Croatia in the final?",
+       "a": "France",
+       "pct": 78,
+       "fact": "France won 4-2 in Moscow, at the Luzhniki Stadium."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "date": "2026-12-05",
+   "theme": "The week in the news",
+   "why": "Five rounds, five stories from this week's news: a heat dome, a Super Over, a young premier, Rooney in the jungle and falling house prices. Every question is football.",
+   "title": "Heat Dome, Super Over, Young Gun, Get Me Out of Here, and Price Drop.",
+   "color": "lime",
+   "categories": [
+    {
+     "name": "Heat Dome",
+     "sub": "Sweatier than a Sunday-league sauna.",
+     "hook": "Sydney's tipped to hit 37C on Friday as a heat dome sits over Australia. So: football at its sweatiest.",
+     "color": "coral",
+     "questions": [
+      {
+       "q": "To dodge Qatar's summer heat, the 2022 World Cup was the first played in which months: May-June, Nov-Dec, or Aug-Sep?",
+       "a": "November-December",
+       "pct": 84,
+       "fact": "The final was on 18 December 2022: Argentina beat France 4-2 on penalties after a 3-3 draw."
+      },
+      {
+       "q": "The 1994 World Cup final was played in the Californian midday heat at the Rose Bowl. Brazil beat which team on penalties: Italy, Sweden, or the Netherlands?",
+       "a": "Italy",
+       "pct": 70,
+       "fact": "It was the first World Cup final decided by a shootout. Brazil won 3-2 after a 0-0 draw."
+      },
+      {
+       "q": "At the 2026 World Cup, FIFA put a compulsory drinks break in each half of every match, hot or not. How long is each break: 1, 3, or 5 minutes?",
+       "a": "3 minutes",
+       "pct": 47,
+       "fact": "The referee stops play around the 22nd minute of each half, even under closed roofs. It is a streamlined version of the breaks used at the 2025 Club World Cup."
+      },
+      {
+       "q": "Chelsea won the sweltering 2025 Club World Cup final in New Jersey 3-0. Who scored twice: Cole Palmer, Joao Pedro, or Enzo Fernandez?",
+       "a": "Cole Palmer",
+       "pct": 55,
+       "fact": "Joao Pedro got the other. The AP reported that players' union FIFPRO rated six of the 16 host cities for 2026 at 'extremely high' heat-stress risk."
+      },
+      {
+       "q": "The first official World Cup cooling breaks came in the 2014 round of 16 in sweltering Fortaleza. Which game: Netherlands v Mexico, Brazil v Chile, or France v Nigeria?",
+       "a": "Netherlands v Mexico",
+       "pct": 17,
+       "fact": "Breaks came in the 30th and 75th minutes. The Dutch came from behind to win 2-1, and Louis van Gaal said he switched tactics at the break."
+      }
+     ]
+    },
+    {
+     "name": "Super Over",
+     "sub": "Level on the night? Settle it in sudden death.",
+     "hook": "Brisbane Heat beat the Renegades in a Super Over in the WBBL Knockout, with the final on Saturday. So: football's tie-breakers.",
+     "color": "sky",
+     "questions": [
+      {
+       "q": "The Matildas beat France 7-6 on penalties in the 2023 World Cup quarter-final. Who scored the winning kick: Cortnee Vine, Sam Kerr, or Caitlin Foord?",
+       "a": "Cortnee Vine",
+       "pct": 62,
+       "fact": "It was Australia's 10th kick of the shootout, after France's Vicki Becho hit the post at 6-6. The game at Suncorp Stadium had finished 0-0."
+      },
+      {
+       "q": "In the 2022 World Cup playoff against Peru, which Socceroos goalkeeper did Andrew Redmayne replace for the shootout: Mat Ryan, Mitch Langerak, or Danny Vukovic?",
+       "a": "Mat Ryan",
+       "pct": 46,
+       "fact": "Redmayne came on at the end of extra time, danced on the line and saved Alex Valera's kick as Australia won 5-4."
+      },
+      {
+       "q": "Who scored the winning penalty as the Socceroos beat Uruguay in Sydney in 2005: John Aloisi, Mark Viduka, or Harry Kewell?",
+       "a": "John Aloisi",
+       "pct": 57,
+       "fact": "It sealed a 4-2 shootout win and a first World Cup in 32 years. Mark Schwarzer saved two Uruguayan kicks."
+      },
+      {
+       "q": "Euro 96 ended with the first golden goal to decide a major final. Who scored it for Germany against the Czech Republic: Oliver Bierhoff, Jurgen Klinsmann, or Andreas Moller?",
+       "a": "Oliver Bierhoff",
+       "pct": 36,
+       "fact": "He came off the bench to equalise, then scored the golden goal in extra time. Germany won 2-1 at Wembley."
+      },
+      {
+       "q": "The first World Cup match ever decided by a penalty shootout was the 1982 semi-final in Seville. West Germany beat which team: France, Italy, or Poland?",
+       "a": "France",
+       "pct": 24,
+       "fact": "It finished 3-3 after extra time, and West Germany won the shootout 5-4."
+      }
+     ]
+    },
+    {
+     "name": "Young Gun",
+     "sub": "Football's youth movement, no birth certificates checked.",
+     "hook": "Jess Wilson, 36, is Victoria's new premier and its first millennial one. So: football's youngest guns, plus a Wilson.",
+     "color": "amber",
+     "questions": [
+      {
+       "q": "Last Saturday Callum Wilson scored twice as Brentford won at Old Trafford for the first time in the Premier League. What was the score: 2-0, 3-1, or 4-0?",
+       "a": "4-0 to Brentford",
+       "pct": 58,
+       "fact": "It was Mauricio Pochettino's first home game as Man Utd boss. Brentford had not won at Old Trafford since 1937. Another Wilson, Ray, was England's left-back in 1966."
+      },
+      {
+       "q": "Pele is the youngest ever scorer in a World Cup final, aged 17 in 1958. Who did he score twice against: Sweden, West Germany, or Italy?",
+       "a": "Sweden",
+       "pct": 62,
+       "fact": "Brazil won 5-2. Pele's record as the youngest World Cup scorer (17 years, 239 days) survived the 2026 tournament too."
+      },
+      {
+       "q": "Norman Whiteside is the youngest player to appear at a World Cup, aged 17 at Spain 1982. Which nation did he play for: Northern Ireland, Scotland, or Wales?",
+       "a": "Northern Ireland",
+       "pct": 34,
+       "fact": "He was 17 years and 41 days old against Yugoslavia, and the record still stands."
+      },
+      {
+       "q": "Lamine Yamal, days short of 17, became the youngest scorer in European Championship history at Euro 2024. Against which country: France, England, or the Netherlands?",
+       "a": "France",
+       "pct": 50,
+       "fact": "His curler came in the semi-final in Munich, and Spain won 2-1."
+      },
+      {
+       "q": "In March 2026 a 16-year-old broke James Vaughan's 2005 record as the Premier League's youngest scorer. Which club does he play for: Arsenal, Chelsea, or Man City?",
+       "a": "Arsenal (Max Dowman)",
+       "pct": 31,
+       "fact": "Dowman was 16 years, 73 days old against Everton. Arsenal's Ethan Nwaneri is still the youngest Premier League player, debuting at 15 years, 181 days."
+      }
+     ]
+    },
+    {
+     "name": "Get Me Out of Here",
+     "sub": "Remember the name, then remember the jungle.",
+     "hook": "Wayne Rooney is the bookies' favourite in ITV's I'm a Celebrity jungle (final due Mon 7 Dec), so this round is all about Roo and reality TV.",
+     "color": "violet",
+     "questions": [
+      {
+       "q": "Aged 16 in October 2002, Wayne Rooney scored a stunning late winner for Everton that ended which club's 30-match unbeaten league run?",
+       "a": "Arsenal",
+       "pct": 85,
+       "fact": "Everton won 2-1 at Goodison Park on 19 October 2002, five days before his 17th birthday. Clive Tyldesley's 'Remember the name' line came with it."
+      },
+      {
+       "q": "In October 2010 Sir Alex Ferguson said Rooney wanted to leave Man Utd. Within days, what did Rooney do: sign a new five-year contract, join Man City, or join Real Madrid?",
+       "a": "Signed a new five-year contract (to 2015)",
+       "pct": 52,
+       "fact": "He said he was unhappy with United's ambition, then did a U-turn on 22 October 2010. He stayed until 2017."
+      },
+      {
+       "q": "Rooney is Man Utd's all-time top scorer. Whose club record of 249 goals did he pass with a stoppage-time free kick at Stoke in January 2017?",
+       "a": "Sir Bobby Charlton",
+       "pct": 55,
+       "fact": "That was his 250th goal for United. He finished on 253."
+      },
+      {
+       "q": "Rooney scored 53 goals for England, a record until Harry Kane passed him in March 2023. Who were England playing in Naples when Kane scored his 54th: Italy, Ukraine, or Malta?",
+       "a": "Italy",
+       "pct": 62,
+       "fact": "It was a penalty in a 2-1 Euro 2024 qualifying win. Rooney took 120 caps to reach 53 goals; Kane got his 54th much quicker."
+      },
+      {
+       "q": "Which England Lioness was crowned Queen of the Jungle in the 2022 UK I'm a Celebrity: Jill Scott, Ellen White, or Fran Kirby?",
+       "a": "Jill Scott",
+       "pct": 48,
+       "fact": "Scott beat Hollyoaks actor Owen Warner in the final of the 2022 series. Rooney's wife Coleen was runner-up in 2024."
+      }
+     ]
+    },
+    {
+     "name": "Price Drop",
+     "sub": "Home values fall, transfer fees never do.",
+     "hook": "Cotality says Aussie home values fell 1.7% in November, the fastest drop in four decades. Time for football's biggest price tags and bargains.",
+     "color": "mint",
+     "questions": [
+      {
+       "q": "Neymar's 2017 move cost about EUR 222m (roughly 200m pounds) and, as of 2 December 2026, is still the world-record fee. Which two clubs did he move between?",
+       "a": "Barcelona to Paris Saint-Germain",
+       "pct": 82,
+       "fact": "Kylian Mbappe's 2018 move from Monaco to PSG is second on the all-time list at about EUR 180m."
+      },
+      {
+       "q": "Which non-league club did Leicester sign Jamie Vardy from in 2012 for about 1m pounds, a non-league record at the time?",
+       "a": "Fleetwood Town",
+       "pct": 58,
+       "fact": "Four seasons later he helped Leicester win the 2015-16 Premier League title."
+      },
+      {
+       "q": "Leicester signed Riyad Mahrez from Le Havre in 2014 for roughly 400,000 pounds. About what did Man City pay Leicester for him in 2018: 15m, 60m, or 120m pounds?",
+       "a": "About 60m pounds",
+       "pct": 54,
+       "fact": "It was a Man City club-record fee at the time, and a profit of nearly 60m pounds for Leicester."
+      },
+      {
+       "q": "Man Utd paid Ajax about 80m pounds for Antony in 2022. In September 2025 he left for Real Betis permanently. Roughly what did Betis pay: 5m, 20m, or 50m pounds?",
+       "a": "About 20m pounds (EUR 22m plus EUR 3m add-ons)",
+       "pct": 27,
+       "fact": "United kept a sell-on clause worth 50% of any future profit. The 2022 fee was reported anywhere from 81m to 86m pounds, depending on the outlet."
+      },
+      {
+       "q": "In September 2026 Man City signed Enzo Fernandez for a reported 125m pounds, matching the British record set a year earlier. Which striker's move to Liverpool set it: Alexander Isak, Hugo Ekitike, or Darwin Nunez?",
+       "a": "Alexander Isak",
+       "pct": 45,
+       "fact": "Isak cost 125m pounds in 2025, beating Moises Caicedo's 115m. Fernandez scored in City's 2-2 draw at Arsenal last Sunday."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+:root{
+  --navy:#0a1730; --navy2:#13264a; --navy3:#1d3562; --chalk:#f5f2e7; --paper:#fbfaf3; --rule:#d9d5c2; --ink:#0a1730; --mute:#4b5876;
+  --g1:#1c7a3c; --g2:#228a45;
+  --amber:#ffb81c; --red:#e5322d;
+  --lime:#b8f03c; --sky:#6ec6ff; --coral:#ff6a5c; --violet:#b39bff; --mint:#34d6a0; --sand:#ead6a2;
+  --stub:78px;
+  --display:"Bahnschrift Condensed","Oswald","Arial Narrow","Roboto Condensed","Segoe UI",sans-serif;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --led:Consolas,"Lucida Console","Courier New",monospace;
+  --pl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 1000' preserveAspectRatio='xMidYMid slice' fill='none' stroke='white' stroke-width='4'%3E%3Crect x='30' y='30' width='620' height='940'/%3E%3Cpath d='M30 500H650'/%3E%3Ccircle cx='340' cy='500' r='90'/%3E%3Ccircle cx='340' cy='500' r='6' fill='white'/%3E%3Crect x='160' y='30' width='360' height='160'/%3E%3Crect x='250' y='30' width='180' height='62'/%3E%3Cpath d='M273 190A90 90 0 0 0 407 190'/%3E%3Ccircle cx='340' cy='130' r='5' fill='white'/%3E%3Crect x='160' y='810' width='360' height='160'/%3E%3Crect x='250' y='908' width='180' height='62'/%3E%3Cpath d='M273 810A90 90 0 0 1 407 810'/%3E%3Ccircle cx='340' cy='870' r='5' fill='white'/%3E%3C/svg%3E");
+  --pl-land:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 680' preserveAspectRatio='xMidYMid slice' fill='none' stroke='white' stroke-width='4'%3E%3Crect x='30' y='30' width='940' height='620'/%3E%3Cpath d='M500 30V650'/%3E%3Ccircle cx='500' cy='340' r='90'/%3E%3Ccircle cx='500' cy='340' r='6' fill='white'/%3E%3Crect x='30' y='160' width='160' height='360'/%3E%3Crect x='30' y='250' width='62' height='180'/%3E%3Cpath d='M190 273A90 90 0 0 1 190 407'/%3E%3Ccircle cx='130' cy='340' r='5' fill='white'/%3E%3Crect x='810' y='160' width='160' height='360'/%3E%3Crect x='908' y='250' width='62' height='180'/%3E%3Cpath d='M810 273A90 90 0 0 0 810 407'/%3E%3Ccircle cx='870' cy='340' r='5' fill='white'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--g1)}
+body{margin:0;color:var(--chalk);font-family:var(--font);min-height:100vh;min-height:100dvh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:repeating-linear-gradient(180deg,var(--g1) 0 84px,var(--g2) 84px 168px)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--pl) center/cover no-repeat;opacity:.5}
+@media (min-aspect-ratio:1/1){body::after{background-image:var(--pl-land)}body::before{background:repeating-linear-gradient(90deg,var(--g1) 0 90px,var(--g2) 90px 180px)}}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+.dsp{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+/* LED */
+.led{font-family:var(--led);font-weight:700;color:var(--amber);text-shadow:0 0 10px rgba(255,184,28,.55);position:relative;display:inline-block;line-height:1;letter-spacing:.04em}
+.led.dots::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 0 1.1px,rgba(10,23,48,.72) 1.7px) 0 0/4px 4px}
+.sb{background:var(--navy);border:3px solid var(--navy3);border-radius:12px;box-shadow:0 0 0 3px rgba(245,242,231,.9),0 10px 30px rgba(0,0,0,.35);position:relative;color:var(--chalk)}
+.sb small,.lbl{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:#9fb2d8}
+/* header */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:max(12px,env(safe-area-inset-top)) 0 18px;padding:9px 12px;background:var(--navy);border-radius:12px;border-bottom:4px solid var(--amber)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.logo .wm{font-family:var(--display);font-weight:700;font-size:23px;line-height:.9;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk)}
+.logo .wm i{font-style:normal;color:var(--amber);display:block;font-size:17px;letter-spacing:.32em}
+.pills{display:flex;gap:6px;align-items:center}
+.pill{text-decoration:none;border-radius:6px;padding:9px 14px;font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:15px;border:2px solid var(--chalk);color:var(--chalk);white-space:nowrap}
+.pill.fill{background:var(--amber);color:var(--navy);border-color:var(--amber)}
+/* views */
+.view{display:none}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* tickets */
+.ticket{display:grid;grid-template-columns:var(--stub) 1fr;background:var(--paper);color:var(--ink);border-radius:10px;position:relative;
+  -webkit-mask:radial-gradient(circle 10px at var(--stub) 0,#0000 96%,#000),radial-gradient(circle 10px at var(--stub) 100%,#0000 96%,#000);-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 10px at var(--stub) 0,#0000 96%,#000),radial-gradient(circle 10px at var(--stub) 100%,#0000 96%,#000);mask-composite:intersect}
+.tk-wrap{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.stub{background:var(--c,var(--amber));color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 4px 12px;text-align:center;border-radius:10px 0 0 10px;min-width:0}
+.stub .s1{font-family:var(--display);font-weight:700;letter-spacing:.16em;font-size:13px;text-transform:uppercase}
+.stub .s2{font-family:var(--display);font-weight:700;font-size:48px;line-height:.9}
+.stub .bar{width:46px;height:22px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 5px,transparent 5px 8px,var(--navy) 8px 11px,transparent 11px 12px)}
+.tmain{border-left:3px dashed #a9a58f;padding:14px 16px 14px 16px;min-width:0}
+.gate{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+/* home */
+.hero{padding:16px 14px 14px;text-align:center;margin-bottom:20px}
+.hero .led.big{font-size:clamp(34px,11.2vw,84px);display:block;margin:6px auto 12px;letter-spacing:.06em}
+.hero .row{display:flex;gap:10px;justify-content:center}
+.hero .cell{flex:1;max-width:320px;border:2px solid var(--navy3);border-radius:8px;padding:8px 6px 10px;background:#08122a}
+.hero .cell .led{font-size:clamp(18px,5.6vw,28px);margin-top:6px}
+.hero .tag{margin:12px 0 0;font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#c9d6f2}
+.bolts::before,.bolts::after{content:"";position:absolute;top:8px;width:8px;height:8px;border-radius:50%;background:var(--navy3)}
+.bolts::before{left:8px}.bolts::after{right:8px}
+.ed-card{display:block;width:100%;text-align:left;margin-bottom:20px}
+.ed-card .ticket{width:100%}
+.ed-card .kick{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--mute)}
+.ed-card .th{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(26px,7.4vw,44px);line-height:1;margin:6px 0 4px;display:block;overflow-wrap:anywhere}
+.ed-card .why{font-size:14px;line-height:1.4;color:var(--mute);font-weight:600;display:block;margin-bottom:10px}
+.ed-card ol{list-style:none;margin:0;padding:0;display:grid;gap:7px;border-top:2px solid var(--rule);padding-top:10px}
+.ed-card li{display:flex;gap:10px;align-items:flex-start}
+.rn{flex:none;width:26px;height:26px;border-radius:6px;background:var(--c);color:var(--navy);font-family:var(--display);font-weight:700;font-size:17px;display:grid;place-items:center}
+.ed-card li b{display:block;font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font-size:19px;line-height:1.05;font-weight:700}
+.ed-card li i{display:block;font-style:normal;font-size:12.5px;color:var(--mute);font-weight:600;line-height:1.3;margin-top:2px}
+.ed-card .go{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px;flex-wrap:wrap}
+.ed-card .st{font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;background:var(--navy);color:var(--amber);border-radius:5px;padding:7px 11px}
+.ed-card .play{font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:18px;background:var(--amber);color:var(--navy);padding:8px 16px;border-radius:6px}
+.clock{padding:16px 12px 16px;text-align:center;margin-bottom:20px}
+.clock h2{font-size:22px;margin:0 0 2px;color:var(--chalk);letter-spacing:.12em}
+.clock p{margin:0 auto;font-size:13px;color:#aebcdc;font-weight:600;max-width:40ch}
+.cd{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin-top:14px}
+.cd div{min-width:0;flex:0 1 68px;background:#08122a;border:2px solid var(--navy3);border-radius:8px;padding:8px 2px 6px}
+.cd b{display:block;font-size:clamp(28px,9vw,44px)}
+.cd span{display:block;font-family:var(--display);letter-spacing:.14em;font-size:11px;color:#9fb2d8;margin-top:4px}
+.cd i{font-style:normal;font-family:var(--led);font-weight:700;color:var(--amber);font-size:30px;margin-top:10px;opacity:.7}
+.grid2{display:grid;gap:18px;grid-template-columns:1fr}
+.mini{border-radius:12px;padding:16px;background:var(--paper);color:var(--ink);border-top:6px solid var(--amber);display:block;text-decoration:none}
+.mini h3{font-size:24px;margin:0 0 6px}
+.mini p{margin:0;color:var(--mute);font-weight:600;font-size:14px;line-height:1.4}
+.mini .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:16px}
+.mini .big-n{display:inline-block;background:var(--navy);padding:6px 12px;border-radius:6px;font-size:40px}
+.howto{grid-column:1/-1;background:var(--paper)}
+.howto ol{margin:8px 0 0;padding-left:0;list-style:none;counter-reset:n;color:var(--ink);font-weight:600;font-size:14.5px;line-height:1.45;display:grid;gap:8px}
+.howto li{counter-increment:n;display:block;position:relative;padding-left:34px;min-height:24px}
+.howto li::before{content:counter(n);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:5px;background:var(--navy);color:var(--amber);font-family:var(--display);font-weight:700;display:grid;place-items:center;font-size:15px}
+/* quiz banner */
+.banner{padding:18px 14px 16px;text-align:center;margin:0 0 26px;border-top:8px solid var(--c,var(--amber))}
+.banner .num{font-size:clamp(34px,11vw,62px);display:block;margin:6px auto 10px}
+.banner h1{font-size:clamp(26px,7.4vw,56px);margin:0 0 12px;overflow-wrap:anywhere;color:var(--chalk);letter-spacing:.03em}
+.banner .theme{display:inline-block;background:var(--amber);color:var(--navy);border-radius:5px;padding:6px 12px;font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+.banner .hint{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-weight:600;font-size:13.5px;line-height:1.3;text-align:left;color:#c9d6f2}
+.banner .hint svg{width:34px;height:34px;flex:none}
+/* round */
+.cat{margin-bottom:38px;--c:var(--lime)}
+.cat-card .ticket{margin:0}
+.cat-card h2{font-size:clamp(26px,8vw,38px);margin:6px 0 6px;overflow-wrap:anywhere}
+.cat-card .sub{margin:0;font-style:italic;font-weight:600;color:var(--mute);font-size:15px;line-height:1.3}
+.cat-card .eg{font-weight:600;font-size:13px;margin-top:8px;color:var(--mute)}
+.hook{margin-top:12px;border:2px solid var(--navy);border-radius:8px;overflow:hidden;background:#fff}
+.hook .hk-h{display:flex;align-items:center;gap:7px;background:var(--navy);color:var(--amber);font-family:var(--display);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;padding:5px 9px}
+.hook .hk-h svg{width:18px;height:18px;flex:none}
+.hook p{margin:0;padding:8px 10px 9px;font-weight:700;font-size:14.5px;line-height:1.3;color:var(--ink)}
+.cat-sticky{position:sticky;top:0;z-index:5;background:var(--navy);color:var(--chalk);border-bottom:4px solid var(--c);border-radius:0 0 10px 10px;padding:8px 14px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.05em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 6px}
+.cat-sticky span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-sticky span em{font-style:normal}
+.cat-sticky small{font-family:var(--led);font-size:15px;color:var(--amber);letter-spacing:.06em;background:#08122a;border-radius:4px;padding:3px 8px;flex:none;text-shadow:0 0 6px rgba(255,184,28,.5)}
+.qs{display:grid;grid-template-columns:1fr;background:var(--paper);color:var(--ink);border-radius:10px;margin:10px 0 0;padding:6px 14px 4px;box-shadow:0 6px 14px rgba(0,0,0,.28)}
+.q{padding:16px 0 14px;border-bottom:2px dashed var(--rule)}
+.qs .q:last-of-type{border-bottom:0}
+.qrow{display:flex;gap:12px;align-items:flex-start}
+.shirt{position:relative;flex:none;width:48px;height:46px;filter:drop-shadow(0 2px 0 rgba(10,23,48,.25))}
+.shirt svg{width:100%;height:100%;display:block}
+.shirt path{fill:var(--c);stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round}
+.shirt b{position:absolute;left:0;right:0;top:11px;text-align:center;font-family:var(--display);font-weight:700;font-size:23px;line-height:1;color:var(--navy)}
+.qt{font-size:16.5px;line-height:1.4;margin:0;padding-top:2px;font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.qt em{font-style:italic}
+.arow{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0 60px}
+.amid{flex:1;min-width:0}
+.reveal{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border-radius:8px;background:var(--navy);color:var(--amber);text-align:left;padding:8px 12px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 -4px 0 rgba(255,255,255,.08)}
+.reveal::before{content:"";flex:none;width:17px;height:24px;border-radius:3px;background:var(--amber);transform:rotate(-8deg);box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.reveal:hover{background:var(--navy2)}
+.reveal.open{background:var(--navy);color:var(--chalk);text-transform:none;letter-spacing:.01em;font-size:21px;line-height:1.15;border-left:8px solid var(--c);animation:flip .35s ease}
+.reveal.open::before{content:"ANS";width:auto;height:auto;transform:none;background:var(--c);color:var(--navy);font-size:12px;letter-spacing:.1em;padding:3px 6px;box-shadow:none;border-radius:3px}
+@keyframes flip{from{transform:perspective(500px) rotateX(-80deg);opacity:.2}to{transform:none;opacity:1}}
+.stat,.fact{display:none;margin:8px 0 0}
+.q.open .stat,.q.open .fact{display:block}
+.stat{font-size:12.5px;font-weight:700;color:var(--ink)}
+.stat .bar{height:8px;border-radius:4px;background:#e3e0d1;margin-top:4px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--g2)}
+.stat em{font-style:normal;font-weight:600;color:var(--mute)}
+.fact{font-size:13.5px;color:var(--mute);line-height:1.4}
+.tick{width:62px;height:56px;flex:none;border-radius:6px 6px 0 0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px 5px;
+  border:3px solid var(--navy);border-bottom:0;background:var(--navy2) repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.14) 4px 5px),repeating-linear-gradient(-45deg,transparent 0 4px,rgba(255,255,255,.14) 4px 5px);color:var(--chalk)}
+.q.open .tick{display:flex}
+.tick svg{width:24px;height:24px;opacity:.35;transform:translateY(6px);transition:.2s}
+.tick .gl{font-family:var(--display);font-weight:700;letter-spacing:.14em;font-size:13px;color:#aebcdc}
+.q.got .tick{background-color:var(--g1);border-color:var(--navy)}
+.q.got .tick svg{opacity:1;transform:none;animation:goal .4s ease}
+.q.got .tick .gl{color:#fff}
+.q.got .tick .gl::before{content:"\2713 "}
+@keyframes goal{0%{transform:translateY(-14px) scale(1.5)}60%{transform:translateY(2px) scale(.9)}100%{transform:none}}
+.tick:disabled{cursor:default}
+.cat-foot{font-size:13px;font-style:italic;color:#e9f2e3;margin:10px 4px 0;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+/* score fab */
+.fab{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;background:var(--navy);color:var(--amber);border-radius:8px;padding:8px 14px 8px 40px;font-family:var(--led);font-weight:700;font-size:20px;letter-spacing:.06em;text-shadow:0 0 8px rgba(255,184,28,.6);border:2px solid var(--chalk);box-shadow:0 6px 20px rgba(0,0,0,.5);display:none}
+.fab::before{content:"";position:absolute;left:9px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle,var(--navy) 0 4px,transparent 4.5px),#fff;border:2px solid var(--navy);box-shadow:0 0 0 1px #fff}
+.fab.on{display:block}
+.fab.on.hide{display:none}
+/* results */
+.results{padding:16px 14px 18px;text-align:center;margin:12px 0 26px}
+.results .ftbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.results .ftbar .ft{background:var(--red);color:#fff;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.14em;padding:3px 12px;border-radius:5px}
+.scoreline{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.4vw,18px);background:#08122a;border:2px solid var(--navy3);border-radius:8px;padding:14px 6px}
+.scoreline .tm{font-family:var(--display);font-weight:700;letter-spacing:.12em;font-size:clamp(17px,5vw,26px);color:var(--chalk);flex:none}
+.scoreline .led{font-size:clamp(46px,15vw,96px)}
+.scoreline .dash{font-family:var(--led);color:var(--chalk);font-size:clamp(24px,7vw,40px);opacity:.8}
+.results .pos{margin:14px 0 2px;font-size:clamp(26px,7.6vw,38px);color:var(--amber)}
+.rank{font-weight:600;font-size:14px;margin:0 auto 12px;color:#c9d6f2;max-width:46ch;line-height:1.35}
+.poss{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:0 auto 4px;max-width:520px;background:var(--red)}
+.poss i{display:block;background:var(--mint);transition:width .4s}
+.possl{display:flex;justify-content:space-between;max-width:520px;margin:0 auto 16px;font-family:var(--display);letter-spacing:.12em;font-size:12px;color:#9fb2d8;font-weight:700}
+.stats3{display:flex;justify-content:center;gap:10px;margin:6px 0 18px}
+.stats3>div{flex:1;max-width:150px;background:#08122a;border:2px solid var(--navy3);border-radius:8px;padding:8px 4px}
+.stats3 b{display:block;font-size:30px}
+.stats3 span{font-family:var(--display);letter-spacing:.12em;font-size:12px;color:#9fb2d8;font-weight:700;text-transform:uppercase}
+.btns{display:flex;gap:10px;max-width:440px;margin:0 auto}
+.btns button{flex:1;border-radius:7px;padding:12px;font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:19px;border:2px solid var(--chalk);color:var(--chalk)}
+.btns .b1{background:var(--amber);color:var(--navy);border-color:var(--amber)}
+.btns button:disabled{opacity:.55;cursor:default}
+.small{font-size:12px;font-weight:600;margin:12px auto 0;color:#aebcdc;max-width:60ch;line-height:1.4}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:var(--amber);border:2px solid var(--chalk);border-radius:8px;padding:10px 18px;font-family:var(--display);letter-spacing:.06em;font-size:17px;font-weight:700;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+/* archive */
+.arch .hd{padding:16px 14px;text-align:center;margin-bottom:20px}
+.arch h1{font-size:clamp(30px,9vw,52px);margin:6px 0 4px;color:var(--amber)}
+.arch .sub{text-align:center;color:#c9d6f2;font-weight:600;margin:0;font-size:14px}
+.fixtures{display:grid;gap:16px;grid-template-columns:1fr}
+.ec{display:block;text-decoration:none;color:var(--ink)}
+.ec .ticket{--stub:70px}
+.ec .stub .s2{font-size:38px}
+.ec .tmain{padding:12px 14px}
+.ec .dt{font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--mute)}
+.ec .tt{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:22px;line-height:1.05;margin:3px 0 7px;overflow-wrap:anywhere}
+.ec .res{display:inline-block;font-family:var(--led);font-weight:700;font-size:14px;letter-spacing:.06em;background:var(--navy);color:var(--amber);border-radius:4px;padding:4px 8px}
+.ec .res.np{background:#e3e0d1;color:var(--mute);font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.ec:hover .ticket{transform:translateY(-2px)}
+.ec.next .ticket{opacity:.88;--c:#cfd6e4}
+.ec.next .tmain{border-left-style:dotted}
+.ec.next .tt{color:var(--mute)}
+footer{color:#dfeadb;font-size:12px;line-height:1.5;text-align:center;padding:28px 0 max(40px,env(safe-area-inset-bottom));margin-top:34px;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+footer b{color:#fff}
+.cf{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:40}
+/* colour keys = kit colours */
+.c-lime{--c:var(--lime)} .c-sky{--c:var(--sky)} .c-amber{--c:var(--amber)} .c-coral{--c:var(--coral)} .c-violet{--c:var(--violet)} .c-mint{--c:var(--mint)} .c-sand{--c:var(--sand)}
+@media (min-width:700px){
+  .grid2{grid-template-columns:1fr 1fr}
+  .fixtures{grid-template-columns:1fr 1fr}
+  :root{--stub:96px}
+  .stub .s2{font-size:60px}
+  .tmain{padding:18px 22px}
+  .ed-card .ticket{--stub:120px}
+  .ed-card .stub .s2{font-size:76px}
+  .hero{padding:22px}
+  .qs{padding:8px 24px 6px}
+}
+@media (min-width:1024px){
+  .cat{display:grid;grid-template-columns:360px 1fr;gap:34px;align-items:start}
+  .cat-card{position:sticky;top:18px}
+  .cat-card .ticket{--stub:84px}
+  .cat-sticky{display:none}
+  .qs{grid-template-columns:1fr 1fr;column-gap:40px;margin-top:0}
+  .qs .q:nth-last-of-type(2){border-bottom:0}
+  .cat-foot{grid-column:2;margin-top:10px}
+  .results{max-width:820px;margin-left:auto;margin-right:auto}
+  .home-max{max-width:960px;margin:0 auto}
+  .fixtures{grid-template-columns:1fr 1fr 1fr}
+  .arch .fixtures{max-width:1100px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){.view.on,.reveal.open,.q.got .tick svg{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#/" aria-label="Half Volley home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="bc"><circle cx="20" cy="20" r="18"/></clipPath></defs><circle cx="20" cy="20" r="18.5" fill="#fff" stroke="#ffb81c" stroke-width="2.4"/><g clip-path="url(#bc)" fill="#0a1730"><polygon points="20,12.5 27.1,17.7 24.4,26 15.6,26 12.9,17.7"/><polygon points="15,-1 25,-1 25,4.5 20,7.5 15,4.5" /><polygon points="15,-1 25,-1 25,4.5 20,7.5 15,4.5" transform="rotate(72 20 20)"/><polygon points="15,-1 25,-1 25,4.5 20,7.5 15,4.5" transform="rotate(144 20 20)"/><polygon points="15,-1 25,-1 25,4.5 20,7.5 15,4.5" transform="rotate(216 20 20)"/><polygon points="15,-1 25,-1 25,4.5 20,7.5 15,4.5" transform="rotate(288 20 20)"/></g><g stroke="#0a1730" stroke-width="1.6" fill="none"><path d="M20 12.5V7.5M27.1 17.7l4.6-1.6M24.4 26l3 4.3M15.6 26l-3 4.3M12.9 17.7l-4.6-1.6"/></g></svg>
+      <span class="wm">Half<i>Volley</i></span>
+    </a>
+    <nav class="pills">
+      <a class="pill" href="#/archive" id="navArchive">Fixtures</a>
+      <a class="pill fill" href="#/" id="navPlay">Play</a>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section class="view home-max" id="v-home">
+    <div class="sb hero bolts">
+      <span class="lbl">The Saturday football quiz</span>
+      <span class="led big dots">HALF VOLLEY</span>
+      <div class="row">
+        <div class="cell"><small>Edition</small><br><span class="led" id="hEd"></span></div>
+        <div class="cell"><small>Match date</small><br><span class="led" id="hDate"></span></div>
+      </div>
+      <p class="tag">25 questions &bull; 5 rounds &bull; every Saturday</p>
+    </div>
+    <button class="ed-card" id="hCard">
+      <span class="tk-wrap" style="display:block"><span class="ticket c-amber">
+        <span class="stub"><span class="s1">Match day</span><span class="s2" id="hNum"></span><span class="bar"></span></span>
+        <span class="tmain" style="display:block">
+          <span class="kick" id="hKick" style="display:block"></span>
+          <span class="th" id="hTheme"></span>
+          <span class="why" id="hWhy"></span>
+          <ol id="hRounds"></ol>
+          <span class="go"><span class="st" id="hStatus">Not played yet</span><span class="play">Kick off &rarr;</span></span>
+        </span>
+      </span></span>
+      <span id="hTitle" hidden></span>
+    </button>
+    <div class="sb clock bolts">
+      <h2 class="dsp">Kick-off in</h2>
+      <p>A new themed quiz lands every Saturday at 8am Sydney time.</p>
+      <div class="cd" id="cd"><div><b class="led dots" id="cdD">00</b><span>DAYS</span></div><i>:</i><div><b class="led dots" id="cdH">00</b><span>HRS</span></div><i>:</i><div><b class="led dots" id="cdM">00</b><span>MINS</span></div><i>:</i><div><b class="led dots" id="cdS">00</b><span>SECS</span></div></div>
+    </div>
+    <div class="grid2">
+      <div class="mini"><h3 class="dsp">Unbeaten run</h3><p>Weeks in a row you've locked in a score.</p><div class="row"><span class="big-n led" id="hStreak">0</span><span id="hBest">Best: 0</span></div></div>
+      <a class="mini" href="#/archive"><h3 class="dsp">Fixture list</h3><p id="hPast">Every edition, ready to replay.</p><div class="row"><span>Open the fixtures</span><span>&rarr;</span></div></a>
+      <div class="mini howto"><h3 class="dsp">Team talk</h3><ol>
+        <li>One theme a week, five rounds, 25 questions, all football.</li>
+        <li>Say your answer out loud (or argue about it), then hit <b>Reveal answer</b>.</li>
+        <li>Got it? Put it in the net with the <b>GOAL</b> button. Honour system: the ball never lies.</li>
+        <li>Lock in your score at full time to keep your run going, then share it with the group.</li></ol></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="v-quiz">
+    <div class="sb banner bolts" id="qBanner">
+      <span class="lbl">Matchday</span>
+      <span class="led big dots num" id="qNum"></span>
+      <h1 class="dsp" id="qTitle"></h1>
+      <span class="theme" id="qTheme"></span>
+      <div class="hint"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffb81c"/><rect x="11" y="9" width="12" height="18" rx="2" fill="#0a1730" transform="rotate(-8 17 18)"/><path d="M20 28l6 4 8-12" stroke="#0a1730" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reveal each answer, then hit GOAL<br>on the ones you got to keep score.</span></div>
+    </div>
+    <div id="qCats"></div>
+    <div class="sb results bolts" id="results">
+      <div class="ftbar"><span class="ft">FT</span><span class="lbl" id="rEd">Full time</span></div>
+      <div class="scoreline"><span class="tm">YOU</span><b class="led dots" id="rScore">0</b><span class="dash">-</span><b class="led dots" id="rOpp">0</b><span class="tm">QUIZ</span></div>
+      <h2 class="dsp pos" id="rPos">Kick-off pending</h2>
+      <div class="rank" id="rRank">Hit GOAL on your answers above as you go.</div>
+      <div class="poss"><i id="rPoss" style="width:0%"></i></div>
+      <div class="possl"><span>ANSWERS YOU GOT</span><span>ANSWERS THEY GOT</span></div>
+      <div class="stats3"><div><b class="led" id="rLast">-</b><span>Last week</span></div><div><b class="led" id="rAvg">-</b><span>Average*</span></div><div><b class="led" id="rStreak">0</b><span>Run</span></div></div>
+      <div class="btns"><button class="b1" id="lockBtn">Lock in score</button><button id="shareBtn">Share</button></div>
+      <div class="small" id="rNote">Locking in is one go per week and keeps your streak alive.</div>
+      <div class="small">*Average, table position and "% got this correct" are simulated estimates until live stats are switched on.</div>
+    </div>
+    <div class="mini" style="margin-bottom:10px"><h3 class="dsp">Fancy another match?</h3><p>Replay an older edition from the fixture list.</p><div class="row"><a href="#/archive">Fixtures</a><span>&rarr;</span></div></div>
+  </section>
+
+  <!-- ARCHIVE -->
+  <section class="view arch" id="v-archive">
+    <div class="sb hd bolts"><span class="lbl">Season fixture list</span><h1 class="dsp">Fixtures &amp; results</h1><p class="sub">Every Half Volley edition. Tap one to play or replay it.</p></div>
+    <div class="fixtures" id="aCircles"></div>
+  </section>
+
+  <footer>
+    <b>Half Volley</b> · a weekly football quiz among mates · works offline, nothing leaves your phone.<br>
+    Percentages, averages and table positions are simulated estimates (no live data yet).
+  </footer>
+</div>
+<div class="fab" id="fab">0/25</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+var EDS = DATA.editions.slice().sort(function(a,b){return a.id-b.id});
+var CUR = EDS.filter(function(e){return e.id===DATA.current})[0] || EDS[EDS.length-1];
+var KEY = 'halfvolley.v2.';
+var $ = function(id){return document.getElementById(id)};
+function load(k,d){try{var v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rich(s){return esc(s).replace(/_([^_]+)_/g,'<em>$1</em>')}
+function ed(id){return EDS.filter(function(e){return e.id===+id})[0]}
+function allQs(e){var o=[];e.categories.forEach(function(c){c.questions.forEach(function(q){o.push(q)})});return o}
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function pdate(iso){var p=iso.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function shortDate(iso){var d=pdate(iso);return d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)+' '+d.getFullYear()}
+function ledDate(iso){var d=pdate(iso);return DAYS[d.getDay()].slice(0,3).toUpperCase()+' '+d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3).toUpperCase()}
+function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+function pad3(n){return (n<10?'00':n<100?'0':'')+n}
+
+/* ---------- state: per edition {open:{i:1}, got:{i:1}, locked:bool, score} ---------- */
+function st(id){var s=load('ed'+id,null);return s||{open:{},got:{},locked:false,score:null}}
+function setSt(id,s){save('ed'+id,s)}
+function scoreOf(s){return Object.keys(s.got).length}
+
+/* ---------- SIMULATED stats (no backend yet) ----------
+   4,000 virtual players; each has a skill s~N(0,1); P(correct q) = sigmoid(logit(pct)+1.1*s).
+   Deterministic seed per edition so everyone sees the same "crowd". */
+var simCache={};
+function sim(e){
+  if(simCache[e.id])return simCache[e.id];
+  var seed=e.id*9301+49297; function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+  function gauss(){var u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+  var L=allQs(e).map(function(q){var p=Math.min(.97,Math.max(.03,q.pct/100));return Math.log(p/(1-p))});
+  var scores=[],sum=0;
+  for(var n=0;n<4000;n++){var s=gauss(),k=0;for(var i=0;i<L.length;i++){if(rnd()<1/(1+Math.exp(-(L[i]+1.1*s))))k++}scores.push(k);sum+=k}
+  scores.sort(function(a,b){return a-b});
+  return simCache[e.id]={avg:sum/4000,scores:scores};
+}
+function beatPct(e,score){var s=sim(e).scores,b=0;for(var i=0;i<s.length;i++){if(s[i]<score)b++;else if(s[i]===score)b+=.5}return Math.round(100*b/s.length)}
+function tablePos(e,score){var top=100-beatPct(e,score);return Math.min(20,Math.max(1,1+Math.floor(top/100*20)))}
+function rankLine(e,score){var b=beatPct(e,score);var top=100-b;
+  if(top<=1)return 'Top 1% of players. Ballon d\'Or stuff.';
+  if(top<=10)return 'Top '+top+'% of players. Proper student of the game.';
+  if(top<=50)return 'Top '+top+'% of players. Solid shift.';
+  return 'Better than '+b+'% of players. Back to the training ground.'}
+
+/* ---------- streak: consecutive edition ids locked, ending at the latest locked ---------- */
+function streak(){var best=0,run=0,cur=0;
+  EDS.forEach(function(e){if(st(e.id).locked){run++}else run=0;if(run>best)best=run});
+  var i=EDS.indexOf(CUR); if(!st(CUR.id).locked)i--; while(i>=0&&st(EDS[i].id).locked){cur++;i--}
+  return {cur:cur,best:best}}
+
+/* ---------- countdown to next Saturday at releaseHour ---------- */
+function nextRelease(){var now=new Date(),h=DATA.releaseHour||8;var d=new Date(now);d.setHours(h,0,0,0);
+  var add=(6-d.getDay()+7)%7; d.setDate(d.getDate()+add); if(d<=now)d.setDate(d.getDate()+7);
+  var curRel=pdate(CUR.date); curRel.setHours(h,0,0,0); if(curRel>now)return curRel; return d}
+function tickCd(){var ms=Math.max(0,nextRelease()-new Date());var s=Math.floor(ms/1000);
+  function p(n){return (n<10?'0':'')+n}
+  $('cdD').textContent=p(Math.floor(s/86400));$('cdH').textContent=p(Math.floor(s%86400/3600));$('cdM').textContent=p(Math.floor(s%3600/60));$('cdS').textContent=p(s%60)}
+
+/* ---------- views ---------- */
+var view=null, E=null;
+function show(v){['home','quiz','archive'].forEach(function(n){$('v-'+n).classList.toggle('on',n===v)});view=v;
+  $('fab').classList.toggle('on',v==='quiz');window.scrollTo(0,0)}
+function route(){var h=location.hash||'#/';var m=h.match(/^#\/e\/(\d+)/);
+  if(m&&ed(m[1])){renderQuiz(ed(m[1]));show('quiz')}
+  else if(h.indexOf('#/archive')===0){renderArchive();show('archive')}
+  else{renderHome();show('home')}}
+window.addEventListener('hashchange',route);
+
+var NEWS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="15" height="16" rx="1.5" fill="#ffb81c"/><path d="M18 8h3v10a2 2 0 0 1-2 2h-1" fill="none" stroke="#ffb81c" stroke-width="2"/><path d="M6 8h9M6 11.5h9M6 15h5" stroke="#0a1730" stroke-width="1.8"/></svg>';
+var SHIRT='<svg viewBox="0 0 48 46" aria-hidden="true"><path d="M17 3L6 8 1 20l9 4 3-4v24h22V20l3 4 9-4-5-12-11-5c-2 5-12 5-14 0z"/></svg>';
+var BALL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="#0a1730" stroke-width="1.6"/><polygon points="12,7 16.5,10.3 14.8,15.5 9.2,15.5 7.5,10.3" fill="#0a1730"/><path d="M12 7V3M16.5 10.3l4-1.4M14.8 15.5l2.4 3.3M9.2 15.5l-2.4 3.3M7.5 10.3l-4-1.4" stroke="#0a1730" stroke-width="1.4"/></svg>';
+
+function renderHome(){var e=CUR,s=st(e.id),k=streak();
+  $('hDate').textContent=ledDate(e.date);$('hEd').textContent='#'+pad3(e.id);$('hNum').textContent=e.id;
+  $('hCard').className='ed-card c-'+e.color;
+  $('hKick').textContent=e.label==='Special'?'Special edition, play now':"This week's theme";$('hTheme').textContent=e.theme;
+  $('hTitle').innerHTML=rich(e.title);$('hWhy').textContent=e.why||'';
+  $('hRounds').innerHTML=e.categories.map(function(c,i){return '<li class="c-'+c.color+'"><span class="rn">'+(i+1)+'</span><span><b>'+rich(c.name)+'</b>'+(c.hook?'<i>'+esc(c.hook)+'</i>':'')+'</span></li>'}).join('');
+  $('hStatus').textContent=s.locked?('Full time: '+s.score+'/25'):(Object.keys(s.open).length?'In progress: '+scoreOf(s)+' scored':'Not played yet');
+  $('hStreak').textContent=k.cur;$('hBest').textContent='Best: '+k.best;
+  $('hPast').textContent=EDS.length+(EDS.length===1?' edition':' editions')+' so far, ready to replay.'}
+$('hCard').onclick=function(){location.hash='#/e/'+CUR.id};
+
+function renderQuiz(e){E=e;var s=st(e.id);
+  $('qBanner').className='sb banner bolts c-'+e.color;$('qNum').textContent='#'+pad3(e.id);$('qTitle').innerHTML=rich(e.title);
+  $('rEd').textContent='Half Volley #'+e.id;
+  $('qTheme').textContent=(e.label?e.label+' · ':'')+e.theme;
+  var html='',n=0;
+  e.categories.forEach(function(c,ci){
+    html+='<div class="cat c-'+c.color+'" data-c="'+ci+'"><div class="cat-card tk-wrap"><div class="ticket"><div class="stub"><span class="s1">Round</span><span class="s2">'+(ci+1)+'</span><span class="bar"></span></div>'+
+      '<div class="tmain"><div class="gate">Gate '+(ci+1)+' · Block '+'ABCDE'.charAt(ci)+' · Seats '+(ci*5+1)+'-'+(ci*5+5)+'</div>'+
+      '<h2 class="dsp">'+rich(c.name)+'</h2><p class="sub">'+rich(c.sub)+'</p>'+(c.eg?'<div class="eg">'+rich(c.eg)+'</div>':'')+
+      (c.hook?'<div class="hook"><div class="hk-h">'+NEWS+'In the news</div><p>'+rich(c.hook)+'</p></div>':'')+
+      '</div></div></div>'+
+      '<div class="cat-sticky"><span>R'+(ci+1)+' · '+rich(c.name)+'</span><small id="cs'+ci+'">0/5</small></div><div class="qs">';
+    c.questions.forEach(function(q){var i=n++;
+      html+='<div class="q" id="q'+i+'" data-i="'+i+'"><div class="qrow"><span class="shirt">'+SHIRT+'<b>'+(i+1)+'</b></span><p class="qt">'+rich(q.q)+'</p></div>'+
+        '<div class="arow"><div class="amid"><button class="reveal" data-i="'+i+'">Reveal answer</button>'+
+        '<div class="stat">Est. '+q.pct+'% got this correct <em>(simulated)</em><div class="bar"><i style="width:'+q.pct+'%"></i></div></div>'+(q.fact?'<div class="fact">'+rich(q.fact)+'</div>':'')+'</div>'+
+        '<button class="tick" data-i="'+i+'" aria-label="Goal: I got this right">'+BALL+'<span class="gl">GOAL</span></button></div></div>'});
+    html+=(c.foot?'<div class="cat-foot">'+rich(c.foot)+'</div>':'')+'</div></div>'});
+  $('qCats').innerHTML=html;
+  var Q=allQs(e);
+  Q.forEach(function(q,i){paintQ(i,s)});
+  updScore();
+}
+function paintQ(i,s){var el=$('q'+i),q=allQs(E)[i],open=!!s.open[i]||s.locked,got=!!s.got[i];
+  el.classList.toggle('open',open);el.classList.toggle('got',got);
+  var b=el.querySelector('.reveal');b.classList.toggle('open',open);b.innerHTML=open?rich(q.a):'Reveal answer';
+  el.querySelector('.tick').disabled=s.locked;el.querySelector('.tick').setAttribute('aria-pressed',got)}
+function updScore(){var s=st(E.id),sc=s.locked?s.score:scoreOf(s),k=streak();
+  var opened=s.locked?25:Object.keys(s.open).length, opp=Math.max(0,opened-sc);
+  $('rScore').textContent=sc;$('rOpp').textContent=opp;
+  $('rPoss').style.width=(opened?Math.round(100*sc/opened):0)+'%';
+  $('fab').textContent=sc+'/25';
+  $('rPos').textContent=opened===0?'Kick-off pending':"You'd finish "+ord(tablePos(E,sc))+' of 20';
+  $('rRank').textContent=opened===0?'Hit GOAL on your answers above as you go.':(opened<25?(25-opened)+' still to reveal. '+rankLine(E,sc):rankLine(E,sc))+' (sim. table)';
+  var prev=EDS[EDS.indexOf(E)-1],ps=prev?st(prev.id):null;
+  $('rLast').textContent=ps&&ps.locked?ps.score:'-';
+  $('rAvg').textContent=sim(E).avg.toFixed(1);
+  $('rStreak').textContent=k.cur;
+  $('lockBtn').disabled=s.locked;$('lockBtn').textContent=s.locked?'Locked in':'Lock in score';
+  $('rNote').textContent=s.locked?'Score locked for this edition. See you next Saturday.':'Locking in is one go per edition and keeps your streak alive.';
+  E.categories.forEach(function(c,ci){var g=0;for(var j=0;j<5;j++)if(s.got[ci*5+j])g++;var x=$('cs'+ci);if(x)x.textContent=g+'/5'});
+}
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('.reveal,.tick');if(!b||!E)return;
+  var i=+b.getAttribute('data-i'),s=st(E.id);
+  if(b.classList.contains('reveal')){if(s.locked)return;if(s.open[i]){delete s.open[i];delete s.got[i]}else s.open[i]=1}
+  else{if(s.locked||!s.open[i])return;if(s.got[i])delete s.got[i];else{s.got[i]=1;confetti(b)}}
+  setSt(E.id,s);paintQ(i,s);updScore()});
+$('lockBtn').onclick=function(){var s=st(E.id);if(s.locked)return;var left=25-Object.keys(s.open).length;
+  if(left>0&&!confirm(left+' answers not revealed yet. Lock in '+scoreOf(s)+'/25 anyway?'))return;
+  s.locked=true;s.score=scoreOf(s);s.at=new Date().toISOString();setSt(E.id,s);
+  for(var i=0;i<25;i++)paintQ(i,s);updScore();toast('Full time: '+s.score+'/25')};
+function shareText(){var s=st(E.id),sc=s.locked?s.score:scoreOf(s),rows=[],opened=s.locked?25:Object.keys(s.open).length;
+  E.categories.forEach(function(c,ci){var r='';for(var j=0;j<5;j++){var i=ci*5+j;r+=s.got[i]?'⚽':((s.open[i]||s.locked)?'❌':'⬜')}rows.push(r+' '+c.name.replace(/_/g,''))});
+  var k=streak();
+  return '⚽ Half Volley #'+E.id+' · '+E.theme+'\nFT: YOU '+sc+' - '+Math.max(0,opened-sc)+' QUIZ · '+sc+'/25\nYou\'d finish '+ord(tablePos(E,sc))+' of 20 (sim.)\n'+rows.join('\n')+(k.cur>1?'\n🔥 '+k.cur+'-week unbeaten run':'')}
+$('shareBtn').onclick=function(){var t=shareText();
+  if(navigator.share){navigator.share({text:t}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast('Copied. Paste it in the group chat.')},function(){prompt('Copy your result:',t)})}
+  else prompt('Copy your result:',t)};
+
+function renderArchive(){var c='';
+  EDS.slice().reverse().forEach(function(e){var s=st(e.id);
+    var res=s.locked?'<span class="res">FT '+s.score+' - '+(25-s.score)+'</span>':(Object.keys(s.open).length?'<span class="res np">In progress</span>':'<span class="res np">Not played</span>');
+    c+='<a class="ec c-'+e.color+'" href="#/e/'+e.id+'" aria-label="Edition '+e.id+'"><div class="tk-wrap"><div class="ticket"><div class="stub"><span class="s1">MD</span><span class="s2">'+e.id+'</span><span class="bar"></span></div><div class="tmain"><div class="dt">'+(e.label?esc(e.label)+' · ':'')+shortDate(e.date)+'</div><div class="tt">'+esc(e.theme)+'</div>'+res+'</div></div></div></a>'});
+  c='<div class="ec next" title="Next fixture"><div class="tk-wrap"><div class="ticket"><div class="stub"><span class="s1">MD</span><span class="s2">'+(CUR.id+1)+'</span><span class="bar"></span></div><div class="tmain"><div class="dt">Next fixture</div><div class="tt">Saturday 8am</div><span class="res np">To be announced</span></div></div></div></div>'+c;
+  $('aCircles').innerHTML=c}
+
+/* ---------- bits ---------- */
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+function confetti(el){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var r=el.getBoundingClientRect(),cols=['#ffffff','#ffb81c','#6ec6ff','#e5322d','#34d6a0','#f5f2e7'];
+  for(var i=0;i<18;i++){(function(){var d=document.createElement('i');d.className='cf';d.style.background=cols[i%cols.length];
+    d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.appendChild(d);
+    var a=Math.random()*Math.PI*2,v=40+Math.random()*70;
+    var an=d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+(Math.sin(a)*v+60)+'px) rotate('+(Math.random()*540)+'deg)',opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.7,.4,1)'});
+    an.onfinish=function(){d.remove()}})()}}
+
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){$('fab').classList.toggle('hide',en[0].isIntersecting)}).observe($('results'))}
+window.__hv={DATA:DATA,CUR:CUR,shareText:shareText,sim:sim,st:st,streak:streak};
+route();tickCd();setInterval(tickCd,1000);
+})();
+</script>
+</body>
+</html>
