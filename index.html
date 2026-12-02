@@ -21,9 +21,10 @@
       hook      optional one-line "IN THE NEWS" hook for the round
       question  { q, a, pct, fact? }   q/a may use _underscores_ for italics
       pct       *** SIMULATED ESTIMATE *** of the % of players who get it right.
-                There is no backend yet: replace with live numbers once
-                answers are collected server-side. The average, table position
-                and "% got this correct" figures are all derived from these.
+                The average, table position and "% got this correct" figures
+                are derived from these. Real scores go to the leaderboard:
+                "Submit my score" posts name/edition/score/answers to a Google
+                Form; build_leaderboard.py turns the responses into lb-data.
   ===================================================================
 -->
 <script id="quiz-data" type="application/json">
@@ -825,6 +826,16 @@
  ]
 }
 </script>
+<!-- LEADERBOARD: built each Saturday by scripts/build_leaderboard.py -> leaderboard.json, inlined by build.py -->
+<script id="lb-data" type="application/json">
+{
+ "updated": "2026-12-02",
+ "lastWeek": null,
+ "allTime": [],
+ "editionsCounted": 0,
+ "submissions": 0
+}
+</script>
 <style>
 :root{
   --navy:#0a1730; --navy2:#13264a; --navy3:#1d3562; --chalk:#f5f2e7; --paper:#fbfaf3; --rule:#d9d5c2; --ink:#0a1730; --mute:#4b5876;
@@ -839,7 +850,7 @@
   --pl-land:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 680' preserveAspectRatio='xMidYMid slice' fill='none' stroke='white' stroke-width='4'%3E%3Crect x='30' y='30' width='940' height='620'/%3E%3Cpath d='M500 30V650'/%3E%3Ccircle cx='500' cy='340' r='90'/%3E%3Ccircle cx='500' cy='340' r='6' fill='white'/%3E%3Crect x='30' y='160' width='160' height='360'/%3E%3Crect x='30' y='250' width='62' height='180'/%3E%3Cpath d='M190 273A90 90 0 0 1 190 407'/%3E%3Ccircle cx='130' cy='340' r='5' fill='white'/%3E%3Crect x='810' y='160' width='160' height='360'/%3E%3Crect x='908' y='250' width='62' height='180'/%3E%3Cpath d='M810 273A90 90 0 0 0 810 407'/%3E%3Ccircle cx='870' cy='340' r='5' fill='white'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--g1)}
+html{background:var(--g1);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;color:var(--chalk);font-family:var(--font);min-height:100vh;min-height:100dvh;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:repeating-linear-gradient(180deg,var(--g1) 0 84px,var(--g2) 84px 168px)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--pl) center/cover no-repeat;opacity:.5}
@@ -847,7 +858,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
 .dsp{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1}
 /* LED */
 .led{font-family:var(--led);font-weight:700;color:var(--amber);text-shadow:0 0 10px rgba(255,184,28,.55);position:relative;display:inline-block;line-height:1;letter-spacing:.04em}
@@ -856,12 +867,12 @@ a{color:inherit}
 .sb small,.lbl{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:#9fb2d8}
 /* header */
 header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:max(12px,env(safe-area-inset-top)) 0 18px;padding:9px 12px;background:var(--navy);border-radius:12px;border-bottom:4px solid var(--amber)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;min-width:0}
 .logo svg{width:40px;height:40px;flex:none}
 .logo .wm{font-family:var(--display);font-weight:700;font-size:23px;line-height:.9;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk)}
 .logo .wm i{font-style:normal;color:var(--amber);display:block;font-size:17px;letter-spacing:.32em}
 .pills{display:flex;gap:6px;align-items:center}
-.pill{text-decoration:none;border-radius:6px;padding:9px 14px;font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:15px;border:2px solid var(--chalk);color:var(--chalk);white-space:nowrap}
+.pill{text-decoration:none;border-radius:6px;padding:9px 14px;font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:15px;border:2px solid var(--chalk);color:var(--chalk);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 .pill.fill{background:var(--amber);color:var(--navy);border-color:var(--amber)}
 /* views */
 .view{display:none}
@@ -953,7 +964,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 .amid{flex:1;min-width:0}
 .reveal{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border-radius:8px;background:var(--navy);color:var(--amber);text-align:left;padding:8px 12px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 -4px 0 rgba(255,255,255,.08)}
 .reveal::before{content:"";flex:none;width:17px;height:24px;border-radius:3px;background:var(--amber);transform:rotate(-8deg);box-shadow:2px 2px 0 rgba(0,0,0,.4)}
-.reveal:hover{background:var(--navy2)}
+@media (hover:hover){.reveal:hover{background:var(--navy2)}}
 .reveal.open{background:var(--navy);color:var(--chalk);text-transform:none;letter-spacing:.01em;font-size:21px;line-height:1.15;border-left:8px solid var(--c);animation:flip .35s ease}
 .reveal.open::before{content:"ANS";width:auto;height:auto;transform:none;background:var(--c);color:var(--navy);font-size:12px;letter-spacing:.1em;padding:3px 6px;box-shadow:none;border-radius:3px}
 @keyframes flip{from{transform:perspective(500px) rotateX(-80deg);opacity:.2}to{transform:none;opacity:1}}
@@ -977,7 +988,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 .tick:disabled{cursor:default}
 .cat-foot{font-size:13px;font-style:italic;color:#e9f2e3;margin:10px 4px 0;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 /* score fab */
-.fab{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;background:var(--navy);color:var(--amber);border-radius:8px;padding:8px 14px 8px 40px;font-family:var(--led);font-weight:700;font-size:20px;letter-spacing:.06em;text-shadow:0 0 8px rgba(255,184,28,.6);border:2px solid var(--chalk);box-shadow:0 6px 20px rgba(0,0,0,.5);display:none}
+.fab{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;background:var(--navy);color:var(--amber);border-radius:8px;padding:8px 14px 8px 40px;font-family:var(--led);font-weight:700;font-size:20px;letter-spacing:.06em;text-shadow:0 0 8px rgba(255,184,28,.6);border:2px solid var(--chalk);box-shadow:0 6px 20px rgba(0,0,0,.5);display:none}
 .fab::before{content:"";position:absolute;left:9px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle,var(--navy) 0 4px,transparent 4.5px),#fff;border:2px solid var(--navy);box-shadow:0 0 0 1px #fff}
 .fab.on{display:block}
 .fab.on.hide{display:none}
@@ -999,12 +1010,55 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 .stats3 b{display:block;font-size:30px}
 .stats3 span{font-family:var(--display);letter-spacing:.12em;font-size:12px;color:#9fb2d8;font-weight:700;text-transform:uppercase}
 .btns{display:flex;gap:10px;max-width:440px;margin:0 auto}
-.btns button{flex:1;border-radius:7px;padding:12px;font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:19px;border:2px solid var(--chalk);color:var(--chalk)}
+.btns button{flex:1;min-height:48px;border-radius:7px;padding:12px;font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:19px;border:2px solid var(--chalk);color:var(--chalk)}
 .btns .b1{background:var(--amber);color:var(--navy);border-color:var(--amber)}
 .btns button:disabled{opacity:.55;cursor:default}
+.morelink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--navy);color:var(--amber);text-decoration:none}
+.copybox{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:35;width:min(94vw,440px);background:var(--navy);border:2px solid var(--chalk);border-radius:10px;padding:12px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.copybox.on{display:block}.copybox p{margin:0 0 8px;font-family:var(--display);letter-spacing:.06em;font-weight:700;color:var(--amber);font-size:16px}
+.copybox textarea{width:100%;height:150px;font:16px/1.35 var(--font);border-radius:6px;border:0;padding:8px;color:var(--ink);background:var(--paper);resize:none}
+.copybox button{margin-top:8px;width:100%;min-height:44px;border-radius:6px;background:var(--amber);color:var(--navy);font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:17px}
+.nojs{margin:40px auto;max-width:520px;background:#0a1730;color:#f5f2e7;border:3px solid #ffb81c;border-radius:12px;padding:22px;text-align:center;font:600 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.nojs b{display:block;color:#ffb81c;font-size:22px;margin-bottom:6px}
+@media (min-width:375px) and (max-width:479px){.pill{padding:0 9px;font-size:14px;letter-spacing:.05em}.pills{gap:5px}header.top{padding:8px 9px;gap:6px}.logo{gap:7px}.logo svg{width:34px;height:34px}.logo .wm{font-size:20px}.logo .wm i{font-size:14px;letter-spacing:.26em}}
+@media (max-width:374px){.pill{padding:0 7px;font-size:13px;letter-spacing:.04em}.pills{gap:4px}.logo{gap:7px}.logo svg{width:34px;height:34px}.logo .wm{font-size:19px}.logo .wm i{font-size:13px;letter-spacing:.24em}header.top{padding:7px 8px;gap:6px}}
+@media (orientation:landscape) and (max-height:500px){.hero .led.big{font-size:clamp(30px,7vw,60px)}.banner .num{font-size:clamp(30px,7vw,52px)}.banner h1{font-size:clamp(24px,5vw,44px)}.cat-sticky{font-size:16px;padding:5px 12px}.cd b{font-size:clamp(24px,5vw,40px)}}
 .small{font-size:12px;font-weight:600;margin:12px auto 0;color:#aebcdc;max-width:60ch;line-height:1.4}
-.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:var(--amber);border:2px solid var(--chalk);border-radius:8px;padding:10px 18px;font-family:var(--display);letter-spacing:.06em;font-size:17px;font-weight:700;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--navy);color:var(--amber);border:2px solid var(--chalk);border-radius:8px;padding:10px 18px;font-family:var(--display);letter-spacing:.06em;font-size:17px;font-weight:700;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
+/* submit my score */
+.sub-box{max-width:440px;margin:16px auto 0;background:#08122a;border:2px solid var(--navy3);border-radius:8px;padding:12px;text-align:left}
+.sub-box h3{margin:0 0 4px;font-size:20px;color:var(--amber)}
+.sub-box p{margin:0 0 10px;font-size:13px;color:#c9d6f2;line-height:1.35}
+.sub-row{display:flex;gap:8px}
+.sub-row input{flex:1;min-width:0;min-height:48px;border-radius:7px;border:2px solid var(--chalk);background:var(--paper);color:var(--ink);font:600 16px var(--font);padding:0 12px}
+.sub-row button{flex:none;min-height:48px;border-radius:7px;padding:0 14px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:17px;background:var(--amber);color:var(--navy);border:2px solid var(--amber)}
+.sub-row button:disabled{opacity:.55;cursor:default}
+.sub-msg{margin:8px 0 0;font-size:13px;font-weight:700;min-height:1em;color:#c9d6f2}
+.sub-msg.ok{color:var(--mint)}.sub-msg.err{color:#ff8a80}
+.sub-msg button{margin-left:6px;min-height:36px;border-radius:6px;padding:0 12px;background:transparent;color:var(--amber);border:2px solid var(--amber);font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+/* leaderboard */
+.lb .hd{padding:16px 14px;text-align:center;margin-bottom:20px}
+.lb h1{font-size:clamp(30px,9vw,52px);margin:6px 0 4px;color:var(--amber)}
+.lb .sub{text-align:center;color:#c9d6f2;font-weight:600;margin:0;font-size:14px}
+.lb-tabs{display:flex;gap:8px;justify-content:center;margin:0 0 14px}
+.lb-tabs button{min-height:44px;padding:0 18px;border-radius:6px;font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:16px;border:2px solid var(--chalk);color:var(--chalk);background:var(--navy)}
+.lb-tabs button[aria-selected="true"]{background:var(--amber);color:var(--navy);border-color:var(--amber)}
+.lb-card{padding:14px 10px 16px;max-width:720px;margin:0 auto 18px}
+.lb-card h2{margin:0 0 2px;font-size:24px;color:var(--chalk);text-align:center}
+.lb-card .lbl{display:block;text-align:center;margin-bottom:10px}
+.lbt{width:100%;border-collapse:collapse;font-size:15px}
+.lbt th{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:#9fb2d8;font-weight:700;text-align:right;padding:4px 6px;border-bottom:2px solid var(--navy3)}
+.lbt td{padding:9px 6px;border-bottom:1px solid var(--navy3);text-align:right;font-family:var(--led);font-weight:700;color:var(--amber)}
+.lbt th.l,.lbt td.l{text-align:left}
+.lbt td.nm{font-family:var(--font);color:var(--chalk);font-weight:700;overflow-wrap:anywhere}
+.lbt td.rk{color:#c9d6f2;width:2.6em}
+.lbt tr.top td.rk{color:var(--amber)}
+.lbt tr.me td.nm::after{content:" (you)";color:#9fb2d8;font-weight:600;font-size:12px}
+.lb-empty{text-align:center;padding:18px 8px;color:#c9d6f2;font-weight:600}
+.lb-empty b{display:block;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:24px;color:var(--amber);margin-bottom:6px}
+.lb-note{text-align:center;font-size:12px;font-weight:600;color:#dfeadb;margin:0 auto 10px;max-width:60ch;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+@media (max-width:374px){.lbt{font-size:13px}.lbt td,.lbt th{padding-left:3px;padding-right:3px}.sub-row{flex-direction:column}.sub-row button{width:100%}}
 /* archive */
 .arch .hd{padding:16px 14px;text-align:center;margin-bottom:20px}
 .arch h1{font-size:clamp(30px,9vw,52px);margin:6px 0 4px;color:var(--amber)}
@@ -1018,7 +1072,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 .ec .tt{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:22px;line-height:1.05;margin:3px 0 7px;overflow-wrap:anywhere}
 .ec .res{display:inline-block;font-family:var(--led);font-weight:700;font-size:14px;letter-spacing:.06em;background:var(--navy);color:var(--amber);border-radius:4px;padding:4px 8px}
 .ec .res.np{background:#e3e0d1;color:var(--mute);font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:13px}
-.ec:hover .ticket{transform:translateY(-2px)}
+@media (hover:hover){.ec:hover .ticket{transform:translateY(-2px)}}
 .ec.next .ticket{opacity:.88;--c:#cfd6e4}
 .ec.next .tmain{border-left-style:dotted}
 .ec.next .tt{color:var(--mute)}
@@ -1055,6 +1109,7 @@ footer b{color:#fff}
 </style>
 </head>
 <body>
+<noscript><div class="nojs"><b>Half Volley</b>Open this file in Safari/Chrome to play.<br>This preview can't run the quiz: save the file, then open it in Safari (iPhone), Chrome (Android) or any browser on a PC.</div></noscript>
 <div class="wrap">
   <header class="top">
     <a class="logo" href="#/" aria-label="Half Volley home">
@@ -1063,6 +1118,7 @@ footer b{color:#fff}
     </a>
     <nav class="pills">
       <a class="pill" href="#/archive" id="navArchive">Fixtures</a>
+      <a class="pill" href="#/table" id="navTable">Table</a>
       <a class="pill fill" href="#/" id="navPlay">Play</a>
     </nav>
   </header>
@@ -1127,9 +1183,16 @@ footer b{color:#fff}
       <div class="stats3"><div><b class="led" id="rLast">-</b><span>Last week</span></div><div><b class="led" id="rAvg">-</b><span>Average*</span></div><div><b class="led" id="rStreak">0</b><span>Run</span></div></div>
       <div class="btns"><button class="b1" id="lockBtn">Lock in score</button><button id="shareBtn">Share</button></div>
       <div class="small" id="rNote">Locking in is one go per week and keeps your streak alive.</div>
+      <div class="sub-box" id="subBox">
+        <h3 class="dsp">Get on the table</h3>
+        <p id="subHelp">Send your score to this week's Half Volley table. One go per edition.</p>
+        <div class="sub-row"><input id="subName" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" enterkeyhint="send" placeholder="Your name" aria-label="Your name for the table"><button id="subBtn" type="button">Submit my score</button></div>
+        <div class="sub-msg" id="subMsg" role="status" aria-live="polite"></div>
+      </div>
       <div class="small">*Average, table position and "% got this correct" are simulated estimates until live stats are switched on.</div>
     </div>
-    <div class="mini" style="margin-bottom:10px"><h3 class="dsp">Fancy another match?</h3><p>Replay an older edition from the fixture list.</p><div class="row"><a href="#/archive">Fixtures</a><span>&rarr;</span></div></div>
+    <div class="mini" style="margin-bottom:10px"><h3 class="dsp">The table</h3><p>Last week's top scores and the all-time standings.</p><div class="row"><a class="morelink" href="#/table">Table &rarr;</a></div></div>
+    <div class="mini" style="margin-bottom:10px"><h3 class="dsp">Fancy another match?</h3><p>Replay an older edition from the fixture list.</p><div class="row"><a class="morelink" href="#/archive">Fixtures &rarr;</a></div></div>
   </section>
 
   <!-- ARCHIVE -->
@@ -1138,13 +1201,22 @@ footer b{color:#fff}
     <div class="fixtures" id="aCircles"></div>
   </section>
 
+  <!-- LEADERBOARD -->
+  <section class="view lb" id="v-table">
+    <div class="sb hd bolts"><span class="lbl">Half Volley league</span><h1 class="dsp">The table</h1><p class="sub" id="lbSub">Real scores sent in by players.</p></div>
+    <div class="lb-tabs" role="tablist"><button type="button" role="tab" id="lbTabLast" aria-selected="true">Last week</button><button type="button" role="tab" id="lbTabAll" aria-selected="false">All-time</button></div>
+    <div id="lbBody"></div>
+    <p class="lb-note">Updated every Saturday with the new quiz. Ties share a place; names are merged regardless of capitals.</p>
+  </section>
+
   <footer>
-    <b>Half Volley</b> · a weekly football quiz among mates · works offline, nothing leaves your phone.<br>
-    Percentages, averages and table positions are simulated estimates (no live data yet).
+    <b>Half Volley</b> · a weekly football quiz among mates · plays offline; only a score you choose to submit (name, score, answers) is sent.<br>
+    Percentages, averages and "finish" positions on the results card are simulated estimates; the Table shows real submitted scores.
   </footer>
 </div>
 <div class="fab" id="fab">0/25</div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="copybox" id="copyBox"><p>Copy your result and paste it in the group chat</p><textarea id="copyTxt" readonly></textarea><button id="copyClose">Done</button></div>
 
 <script>
 (function(){
@@ -1153,9 +1225,17 @@ var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
 var EDS = DATA.editions.slice().sort(function(a,b){return a.id-b.id});
 var CUR = EDS.filter(function(e){return e.id===DATA.current})[0] || EDS[EDS.length-1];
 var KEY = 'halfvolley.v2.';
+var LB = (function(){try{return JSON.parse(document.getElementById('lb-data').textContent)}catch(e){return null}})() || {lastWeek:null,allTime:[]};
+/* Score submissions go to a Google Form owned by JARVIS's Google account (no logins for players). */
+var FORM = {url:'https://docs.google.com/forms/d/e/1FAIpQLSetX5JFJq8P1WZYkQudP9__zCvFw2FphwRUr4wekV4d7gujBw/formResponse',
+  name:'entry.2075545921', edition:'entry.1532630639', score:'entry.393818506', answers:'entry.1266621922'};
 var $ = function(id){return document.getElementById(id)};
-function load(k,d){try{var v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}}
-function save(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+/* storage: localStorage when allowed, otherwise an in-memory copy so the quiz still plays
+   (some phone file viewers and private modes block storage on file://) */
+var MEM={},LS=null;try{var _t=KEY+'probe';window.localStorage.setItem(_t,'1');window.localStorage.removeItem(_t);LS=window.localStorage}catch(e){LS=null}
+function load(k,d){if(Object.prototype.hasOwnProperty.call(MEM,k)){try{return JSON.parse(MEM[k])}catch(e){return d}}
+  try{var v=LS?LS.getItem(KEY+k):null;return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){var j=JSON.stringify(v);MEM[k]=j;if(LS){try{LS.setItem(KEY+k,j)}catch(e){LS=null}}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function rich(s){return esc(s).replace(/_([^_]+)_/g,'<em>$1</em>')}
 function ed(id){return EDS.filter(function(e){return e.id===+id})[0]}
@@ -1211,11 +1291,12 @@ function tickCd(){var ms=Math.max(0,nextRelease()-new Date());var s=Math.floor(m
 
 /* ---------- views ---------- */
 var view=null, E=null;
-function show(v){['home','quiz','archive'].forEach(function(n){$('v-'+n).classList.toggle('on',n===v)});view=v;
+function show(v){['home','quiz','archive','table'].forEach(function(n){$('v-'+n).classList.toggle('on',n===v)});view=v;
   $('fab').classList.toggle('on',v==='quiz');window.scrollTo(0,0)}
 function route(){var h=location.hash||'#/';var m=h.match(/^#\/e\/(\d+)/);
   if(m&&ed(m[1])){renderQuiz(ed(m[1]));show('quiz')}
   else if(h.indexOf('#/archive')===0){renderArchive();show('archive')}
+  else if(h.indexOf('#/table')===0){renderTable();show('table')}
   else{renderHome();show('home')}}
 window.addEventListener('hashchange',route);
 
@@ -1275,6 +1356,7 @@ function updScore(){var s=st(E.id),sc=s.locked?s.score:scoreOf(s),k=streak();
   $('lockBtn').disabled=s.locked;$('lockBtn').textContent=s.locked?'Locked in':'Lock in score';
   $('rNote').textContent=s.locked?'Score locked for this edition. See you next Saturday.':'Locking in is one go per edition and keeps your streak alive.';
   E.categories.forEach(function(c,ci){var g=0;for(var j=0;j<5;j++)if(s.got[ci*5+j])g++;var x=$('cs'+ci);if(x)x.textContent=g+'/5'});
+  updSubmit();
 }
 document.addEventListener('click',function(ev){
   var b=ev.target.closest&&ev.target.closest('.reveal,.tick');if(!b||!E)return;
@@ -1282,18 +1364,83 @@ document.addEventListener('click',function(ev){
   if(b.classList.contains('reveal')){if(s.locked)return;if(s.open[i]){delete s.open[i];delete s.got[i]}else s.open[i]=1}
   else{if(s.locked||!s.open[i])return;if(s.got[i])delete s.got[i];else{s.got[i]=1;confetti(b)}}
   setSt(E.id,s);paintQ(i,s);updScore()});
+var lockArm=0;
 $('lockBtn').onclick=function(){var s=st(E.id);if(s.locked)return;var left=25-Object.keys(s.open).length;
-  if(left>0&&!confirm(left+' answers not revealed yet. Lock in '+scoreOf(s)+'/25 anyway?'))return;
+  if(left>0&&Date.now()-lockArm>6000){lockArm=Date.now();this.textContent='Tap again to lock '+scoreOf(s)+'/25';toast(left+' still to reveal. Tap again to lock in anyway.');return}
+  lockArm=0;
   s.locked=true;s.score=scoreOf(s);s.at=new Date().toISOString();setSt(E.id,s);
   for(var i=0;i<25;i++)paintQ(i,s);updScore();toast('Full time: '+s.score+'/25')};
+/* ---------- submit my score (Google Form, no-cors POST) ---------- */
+function cleanName(v){return String(v||'').replace(/\s+/g,' ').trim().slice(0,20).trim()}
+function answersStr(s){var a='';for(var i=0;i<25;i++)a+=s.got[i]?'1':'0';return a}
+var sending=false;
+function subMsg(txt,cls,retry){var m=$('subMsg');m.className='sub-msg'+(cls?' '+cls:'');m.textContent=txt;
+  if(retry){var b=document.createElement('button');b.type='button';b.textContent='Try again';b.onclick=function(){submitScore(true)};m.appendChild(b)}}
+function updSubmit(){if(!E)return;var s=st(E.id),sub=load('sub'+E.id,null),isCur=E.id===CUR.id,inp=$('subName'),btn=$('subBtn');
+  if(document.activeElement!==inp&&!inp.value)inp.value=load('name','')||'';
+  if(!isCur){$('subBox').style.display='none';return}
+  $('subBox').style.display='';
+  if(sub&&sub.ok){inp.value=sub.name;inp.disabled=true;btn.disabled=true;btn.textContent='Sent';
+    $('subHelp').textContent='You\'re on this week\'s table. It updates every Saturday with the new quiz.';
+    if(!sending)subMsg('Score sent! '+sub.score+'/25 as '+sub.name+'.','ok');return}
+  inp.disabled=sending;btn.disabled=sending;btn.textContent=sending?'Sending…':(s.locked?'Submit my score':'Lock in & submit');
+  $('subHelp').textContent=s.locked?'Send your '+s.score+'/25 to this week\'s Half Volley table. One go per edition.':'Submitting locks in your score ('+scoreOf(s)+'/25 so far). One go per edition.'}
+var subArm=0;
+function submitScore(isRetry){if(!E||sending||E.id!==CUR.id)return;var s=st(E.id);if(load('sub'+E.id,null))return;
+  var name=cleanName($('subName').value);$('subName').value=name;
+  if(!name){subMsg('Pop your name in first.','err');try{$('subName').focus()}catch(e){}return}
+  save('name',name);
+  if(!s.locked){var left=25-Object.keys(s.open).length;
+    if(left>0&&Date.now()-subArm>6000){subArm=Date.now();$('subBtn').textContent='Tap again: '+scoreOf(s)+'/25';subMsg(left+' still to reveal. Tap again to lock in and send anyway.','err');return}
+    subArm=0;s.locked=true;s.score=scoreOf(s);s.at=new Date().toISOString();setSt(E.id,s);for(var i=0;i<25;i++)paintQ(i,s)}
+  var fd=new FormData();fd.append(FORM.name,name);fd.append(FORM.edition,String(E.id));fd.append(FORM.score,String(s.score));fd.append(FORM.answers,answersStr(s));
+  sending=true;updScore();subMsg('Sending…','');
+  var done=false,fail=function(why){if(done)return;done=true;sending=false;updScore();
+      subMsg((why||'Couldn\'t send your score')+'. Your score is saved on this phone.','err',true)};
+  if(navigator.onLine===false||!window.fetch){fail(navigator.onLine===false?'You look offline':'This browser can\'t send scores');return}
+  var to=setTimeout(function(){fail('No reply from the server')},15000);
+  try{fetch(FORM.url,{method:'POST',mode:'no-cors',body:fd}).then(function(){if(done)return;done=true;clearTimeout(to);sending=false;
+      save('sub'+E.id,{ok:true,name:name,score:s.score,at:new Date().toISOString()});updScore();toast('Score sent!')},
+    function(){clearTimeout(to);fail('Couldn\'t reach the server')})}catch(e){clearTimeout(to);fail()}}
+$('subBtn').onclick=function(){submitScore(false)};
+$('subName').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();submitScore(false)}});
+
+/* ---------- leaderboard (built weekly into #lb-data) ---------- */
+var lbTab='last';
+function lbRow(r,cols,me){return '<tr class="'+(r.rank===1?'top':'')+(me?' me':'')+'"><td class="rk l">'+r.rank+'</td><td class="nm l">'+esc(r.name)+'</td>'+cols.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}
+function renderTable(){var me=(load('name','')||'').toLowerCase(),h='';
+  $('lbTabLast').setAttribute('aria-selected',lbTab==='last');$('lbTabAll').setAttribute('aria-selected',lbTab==='all');
+  var lw=LB.lastWeek,at=LB.allTime||[];
+  $('lbSub').textContent=LB.updated?'Real scores sent in by players. Last updated '+shortDate(LB.updated)+'.':'Real scores sent in by players.';
+  if(lbTab==='last'){
+    if(lw&&lw.rows&&lw.rows.length){var le=ed(lw.edition);
+      h='<div class="sb lb-card bolts"><h2 class="dsp">Half Volley #'+lw.edition+'</h2><span class="lbl">'+(le?esc(le.theme)+' · ':'')+lw.rows.length+(lw.rows.length===1?' player':' players')+'</span>'+
+        '<table class="lbt"><thead><tr><th class="l">#</th><th class="l">Name</th><th>Score</th></tr></thead><tbody>'+
+        lw.rows.map(function(r){return lbRow(r,[r.score+'/25'],r.name.toLowerCase()===me)}).join('')+'</tbody></table></div>'}
+    else h='<div class="sb lb-card bolts"><div class="lb-empty"><b>First table when the next quiz drops</b>Submit your score from the results card. Each week\'s top scores appear here once the following quiz is out.</div></div>'}
+  else{
+    if(at.length){h='<div class="sb lb-card bolts"><h2 class="dsp">All-time</h2><span class="lbl">'+(LB.editionsCounted||0)+(LB.editionsCounted===1?' edition':' editions')+' counted</span>'+
+        '<table class="lbt"><thead><tr><th class="l">#</th><th class="l">Name</th><th>Pts</th><th>P</th><th>Avg</th><th>Best</th></tr></thead><tbody>'+
+        at.map(function(r){return lbRow(r,[r.total,r.played,(+r.avg).toFixed(1),r.best],r.name.toLowerCase()===me)}).join('')+'</tbody></table></div>'}
+    else h='<div class="sb lb-card bolts"><div class="lb-empty"><b>First table when the next quiz drops</b>Total points, quizzes played, average and best score build up week by week.</div></div>'}
+  $('lbBody').innerHTML=h}
+$('lbTabLast').onclick=function(){lbTab='last';renderTable()};
+$('lbTabAll').onclick=function(){lbTab='all';renderTable()};
+
 function shareText(){var s=st(E.id),sc=s.locked?s.score:scoreOf(s),rows=[],opened=s.locked?25:Object.keys(s.open).length;
   E.categories.forEach(function(c,ci){var r='';for(var j=0;j<5;j++){var i=ci*5+j;r+=s.got[i]?'⚽':((s.open[i]||s.locked)?'❌':'⬜')}rows.push(r+' '+c.name.replace(/_/g,''))});
   var k=streak();
   return '⚽ Half Volley #'+E.id+' · '+E.theme+'\nFT: YOU '+sc+' - '+Math.max(0,opened-sc)+' QUIZ · '+sc+'/25\nYou\'d finish '+ord(tablePos(E,sc))+' of 20 (sim.)\n'+rows.join('\n')+(k.cur>1?'\n🔥 '+k.cur+'-week unbeaten run':'')}
+function copyBox(t){$('copyTxt').value=t;$('copyBox').classList.add('on');var a=$('copyTxt');try{a.focus();a.select();a.setSelectionRange(0,t.length)}catch(e){}}
+$('copyClose').onclick=function(){$('copyBox').classList.remove('on')};
+function legacyCopy(t){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=document.execCommand&&document.execCommand('copy');a.remove();return !!ok}catch(e){return false}}
+function copyText(t){var done=function(){toast('Copied. Paste it in the group chat.')},fall=function(){if(legacyCopy(t))done();else copyBox(t)};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext!==false){navigator.clipboard.writeText(t).then(done,fall);return}}catch(e){}
+  fall()}
 $('shareBtn').onclick=function(){var t=shareText();
-  if(navigator.share){navigator.share({text:t}).catch(function(){})}
-  else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast('Copied. Paste it in the group chat.')},function(){prompt('Copy your result:',t)})}
-  else prompt('Copy your result:',t)};
+  if(navigator.share){try{navigator.share({text:t}).catch(function(err){if(!err||err.name!=='AbortError')copyText(t)});return}catch(e){}}
+  copyText(t)};
 
 function renderArchive(){var c='';
   EDS.slice().reverse().forEach(function(e){var s=st(e.id);
@@ -1309,11 +1456,11 @@ function confetti(el){if(window.matchMedia&&matchMedia('(prefers-reduced-motion:
   for(var i=0;i<18;i++){(function(){var d=document.createElement('i');d.className='cf';d.style.background=cols[i%cols.length];
     d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.appendChild(d);
     var a=Math.random()*Math.PI*2,v=40+Math.random()*70;
-    var an=d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+(Math.sin(a)*v+60)+'px) rotate('+(Math.random()*540)+'deg)',opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.7,.4,1)'});
+    if(!d.animate){d.remove();return}var an=d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+(Math.sin(a)*v+60)+'px) rotate('+(Math.random()*540)+'deg)',opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.7,.4,1)'});
     an.onfinish=function(){d.remove()}})()}}
 
 if('IntersectionObserver' in window){new IntersectionObserver(function(en){$('fab').classList.toggle('hide',en[0].isIntersecting)}).observe($('results'))}
-window.__hv={DATA:DATA,CUR:CUR,shareText:shareText,sim:sim,st:st,streak:streak};
+window.__hv={DATA:DATA,CUR:CUR,LB:LB,FORM:FORM,shareText:shareText,sim:sim,st:st,streak:streak};
 route();tickCd();setInterval(tickCd,1000);
 })();
 </script>
